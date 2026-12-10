@@ -135,7 +135,7 @@ export function SiteFooter() {
   return (
     <footer className="on-dark bg-navy text-paper">
       <div className="mx-auto max-w-[1120px] px-4 py-6 sm:px-8 md:py-14 lg:px-12 lg:py-20">
-        {/* Phones: the logo, then the groups (owner, 2026-10-20: the $0 line, Get Started and the demo link went; the final band right above has them). */}
+        {/* Phones: the logo, then the groups (owner, 2026-10-20: the pricing line, Get Started and the demo link went; the final band right above has them). */}
         <div className="md:hidden" data-footer="phone">
           <Logo tone="dark" size={28} />
           <div className="mt-4 border-t border-paper/15">

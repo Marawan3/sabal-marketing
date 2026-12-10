@@ -35,13 +35,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * The homepage, in the owner's order: hero (with the trust line; the $0
- * card went on 2026-10-20), founding restaurants, outcome tabs, the kitchen band, product rows,
+ * The homepage, in the owner's order: hero (with the trust line), founding restaurants, outcome tabs, the kitchen band, product rows,
  * the savings calculator, how it works, pricing, final call to action. What
  * we believe moved to /about, and the FAQ left to make room for the founding
  * section (2026-10-13); its questions are on /pricing and the product pages. Every section is a headline, at most two short lines and one built
- * visual (2026-10-13): no screenshots, no photos. The pricing card is the
- * only card. Customer stories render only
+ * visual (2026-10-13): no screenshots, no photos. The two plan cards are
+ * the only cards. Customer stories render only
  * once their data is real.
  */
 /** One visual per outcome tab (owner, 2026-10-13). */
@@ -137,12 +136,11 @@ export default function HomePage() {
       <section id="top" className="scroll-mt-20">
         <Container className="pt-8 pb-10 text-center sm:pt-20 lg:pt-24 lg:pb-14">
           {/*
-            The trust line: a navy dot, then the three facts (owner, 2026-10-20). It carries the 5%,
-            so the hero's pricing matches /terms now that the $0 card is gone. Each fact stays whole,
-            and a separator never starts or ends a line, at any width: the lines break only where
-            a separator is hidden. The whole line is 452px wide, so:
+            The trust line: a navy dot, then the three facts (owner, 2026-10-20; the facts are the
+            owner's of 2026-12-10). Each fact stays whole, and a separator never starts or ends a
+            line, at any width: the lines break only where a separator is hidden. So:
             - from 520px, one line;
-            - below 520px, "$0 for the restaurant" alone, then "Customers pay 5% at checkout · No lock-in" (287px);
+            - below 520px, "Plans from $99 a month" alone, then "No commission · No setup fee";
             - below 340px, each fact on its own line.
           */}
           <TrustLine facts={copy.hero.trust.split(" · ")} />
@@ -163,7 +161,7 @@ export default function HomePage() {
               button={copy.cta.primary}
               nameParam={process.env.NEXT_PUBLIC_DEMO_NAME_PARAM}
             />
-            {/* The demo restaurant's own website, centred under the name box (owner, 2026-10-19). The $0 card that sat between them went on 2026-10-20: the trust line says it. */}
+            {/* The demo restaurant's own website, centred under the name box (owner, 2026-10-19). */}
             <DemoLink className="mt-2" />
           </div>
         </Container>
@@ -260,12 +258,15 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* f. Pricing: the only card on the page. */}
+      {/*
+        f. Pricing: the two plan cards, Standard and Plus (owner, 2026-12-10), the only cards on
+        the page, then the line about the customer's 5%, the button and, from 768px, the receipt.
+      */}
       <Section id="pricing">
         <SectionHead heading={copy.pricing.heading} />
         <div className="mt-8 lg:mt-12">
           <PriceCard
-            lines={copy.pricing.points}
+            visualFromMd
             visual={
               <Ground>
                 <Receipt />

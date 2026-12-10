@@ -45,6 +45,65 @@ Open items the owner asked to be recorded. Newest first. Strike one through when
 
 ---
 
+## 2026-12-10 · PR #72: Two plans, Standard $99 and Plus $199 (open)
+
+**Status:** open, not merged. The owner merges with "merge 72". The second commit, "LEGAL DRAFT, needs owner approval", changes the service fee clause shared by /terms and /privacy, so it needs the owner's written OK before merge.
+
+**Why:** the owner's pricing decision of 2026-12-10: WunTab is no longer free for the restaurant. Standard is $99 a month and Plus is $199 a month, with no setup fee and no commission. Customers still pay a 5% service fee at checkout.
+
+**What changed:**
+- **Two plan cards** on the homepage ("What it costs you") and /pricing, in place of #71's three fee cards (#71's cards never shipped; this branch is built on #71's commit and replaces them). Standard lists everything both plans include and 500 marketing texts a month. Plus starts with "Everything in Standard, plus:" and lists your own app in the App Store and Google Play, push notifications, and 2,000 texts. One note line under both: "Customers pay a 5% service fee at checkout, shown before they pay. No setup fee. No commission. Cancel anytime." Stacked, Standard first, below 768px; side by side from 768px. The homepage shows the receipt from 768px only, to keep the page under the phone height cap; /pricing keeps it at every width.
+- **Hero trust line:** "Plans from $99 a month · No commission · No setup fee".
+- **Calculator footnote:** "Third-party apps charge 15–30% commission; WunTab charges no commission."
+- **/pricing FAQ:** the owner's exact answers to the terms, monthly fee, Standard vs Plus and text-counting questions, in the page's FAQ data too.
+- **/pricing metadata:** "Pricing: plans from $99 a month", new description. No $0 anywhere in titles, descriptions or share cards.
+- **Every "free for the restaurant" claim replaced**, including the compare row, the beliefs page body and the catalog line. The full list is in the PR.
+- **Honesty check:** $99, $199, 500, 2,000, 5%, 160 and two/three are allowed, citing the owner decision; "free for the restaurant", "$0" pricing and "no monthly" are now refused.
+- **Legal (separate commit, draft):** the service fee clause now states the two plan prices, month to month, and the 5% customer fee. Before and after are in the PR.
+
+**Checked:** lint, honesty, copy-lint, boundary-check, tsc and the full Chromium suite locally; WebKit iPhone in CI. No sideways scroll from 320 to 1280. Homepage 6,465px at 375 and 6,424px at 390. Screenshots in `evidence/plans/`.
+
+---
+
+## 2026-12-10 · PR #71: Pricing in three cards, three new pricing questions, and a phone-first call form (open)
+
+**Status:** open, not merged. The owner merges with "merge 71". It changes `tests/marketing.spec.ts`, the test that keeps the pricing copy matched to the service fee clause in /terms, so it needs the owner's OK on that test.
+
+**Why:** the owner's brief of 2026-12-10, from a review of other restaurant-software sites: make the price impossible to misread on a phone, say plainly that WunTab supplies no hardware, and make the call form ask for a phone first.
+
+**What changed:**
+- **Three fee cards** on the homepage ("What it costs you") and /pricing, in place of the one $0 card: **$0** · WunTab is free for the restaurant. · **No commission** · Nothing taken from your sales. · **5%** *Paid by your customer* · Shown at checkout, before they pay. They stack full width on phones and sit in one row from 768px. White, a 1px ink border, 20px corners, no shadow. The receipt stays, now under the cards.
+- **/pricing FAQ:** three new questions, word for word: **Do I need to buy hardware?**, **Can customers pay in cash?**, **What if an order is cancelled or refunded?** They are in the page's FAQ data too.
+- **Step 2,** wherever the steps show (homepage and the solution pages): "Orders go into your POS and print on your kitchen printer."
+- **No hardware implied:** the kitchen visual's screen-reader text says "on a screen" (was "on a tablet"), and /kitchen-display's **What do I need to run it?** now says "Your own tablet or screen … We don't supply one."
+- **Call form (/contact?intent=call):** Your name, **Phone (for the call)**, Restaurant, **Email (optional)**, **Message (optional)**, with the message's prefilled line kept. Name, phone and restaurant are required. The phone works as in PR #69 (digits only, 10 at most, (305) 555-0123, a pasted "+1 (305) 555-0123" becomes 10 digits, **Enter all 10 digits** for part of one).
+- **Server:** a call request without 10 US digits is refused with 400 and nothing is sent. Without an email, the email to hello@ says "Email: (not given)" and has no reply-to.
+- **Plain /contact is unchanged:** email and message required, phone optional.
+- **One place for the rules:** `src/lib/contact.ts` holds `contactForms`, the field order and the required fields for each kind of request. The form and the handler both read it.
+- **Docs:** COPY.md, and section 0g of the wuntab-design skill.
+
+**Decisions made:**
+1. **Three cards on the homepage.** The skill said the $0 card was the homepage's only card. The three fee cards are now the only cards there (skill section 0g).
+2. **"No commission", never "commission-free",** as the skill already says.
+3. **The small "Paid by your customer" label sits under the 5%,** so the three big figures line up across the row. The card reads 5%, Paid by your customer, then its line.
+4. **The receipt moved out of the card,** under the three cards (beside the two short lines from 1024px). The card's edge-to-edge bleed went with it.
+5. **On the homepage, the two short lines under the cards show from 1024px only.** At 375 the three stacked cards made the homepage 6,677px, over the 6,496px cap that `tests/phone.spec.ts` keeps at 375. The cards already say the same. /pricing always shows the lines. The phone cards also have 16px padding and 12px gaps. The homepage is now 6,480px at 375 (main: 6,425).
+6. **The row from 768px uses `minmax(min-content, 1fr)`,** so "No commission" never spills out of its card at 768.
+7. **The phone label stays "Phone (for the call)".** The email and the message get " (optional)".
+8. **An empty phone uses the browser's own required check;** **Enter all 10 digits** is for part of a number, as in PR #69.
+9. **Without an email, no reply-to,** and the email text says "(not given)".
+10. **Left as they are:** the kitchen band and the POS-fallback lines on /how-it-works and /integrations ("If your POS isn't compatible, orders go to a kitchen printer"). They don't imply we supply hardware.
+11. **The 4px sideways overflow of the header at 320** is older than this PR. The Spanish PR fixes it, with the overflow test the owner asked for.
+
+**How it was checked:**
+- **New tests** (`tests/pricing-form.spec.ts`, in Chromium and WebKit iPhone): the copy is the owner's words; the three cards at 320, 375, 768, 1024 and 1280 (stacked, then in a row, nothing spilling, the receipt under them) on both pages; the three questions on /pricing and in its FAQ data; step 2 on the homepage and the solution pages; the field order and required fields of both forms; the call form's phone, empty, partial and whole, sending with no email.
+- **New tests in `upgrade.spec.ts`,** against the stand-in email server: a call request needs a name, a restaurant and 10 US digits, and may leave email and message empty; a plain message still needs the email and the message; the form and the handler read the same rules.
+- **Changed tests:** `design.spec.ts` (three fee cards), `fill.spec.ts` (title), `marketing.spec.ts` (the /terms match: the cards are the owner's three, the short lines are unchanged, and every card and line is in the HTML of `/` and `/pricing`).
+- **Locally:** `npm run lint`, honesty, copy-lint, boundary-check, `tsc --noEmit` and `next build` pass. The full suite in Chromium, with and without reduced motion: 200 passed, 1 skipped, 1 failed. The failure is `legal.spec.ts:52`, which fails the same way on `main` locally: it needs the production indexing setting, and CI doesn't run it. WebKit iPhone runs in CI.
+- **Screenshots** in `evidence/pricing-clarity/`, before and after, at 375 and 1280: the homepage pricing, the /pricing cards, the /pricing FAQ and the call form with its phone error.
+
+---
+
 ## 2026-11-19 · PR #69: Every input is type-validated: the phone, the calculator, the hero's name (merged)
 
 **Merged by:** Claude, on the owner's instruction ("merge 69"). Squash commit `1f7493a` on `main`, from branch `claude/wuntab-marketing-brief-49dbha`. CI was green on the merged head (`570f40a`): Vercel, and WebKit iPhone 93 of 93, with and without reduced motion.

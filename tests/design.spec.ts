@@ -563,7 +563,7 @@ test("no panel is empty, and every section's visual is a built one", async ({ pa
   }
 });
 
-test("shape: panels 20px, buttons and inputs 12px, list rows square; the pricing card is the only card", async ({ page }) => {
+test("shape: panels 20px, buttons and inputs 12px, list rows square; the three fee cards are the only cards", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const radius = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
@@ -582,10 +582,10 @@ test("shape: panels 20px, buttons and inputs 12px, list rows square; the pricing
         const circle = parseFloat(cs.borderTopLeftRadius) >= el.getBoundingClientRect().width / 2;
         return all && parseFloat(cs.borderTopLeftRadius) > 0 && !circle;
       })
-      .map((el) => el.closest("section")?.id),
+      .map((el) => `${el.closest("section")?.id}${el.hasAttribute("data-plan") ? " plan card" : ""}`),
   );
-  // The pricing card. The hero's small $0 card went on 2026-10-20 (owner).
-  expect(cards).toEqual(["pricing"]);
+  // The two plan cards, Standard and Plus (owner, 2026-12-10). The hero's small price card went on 2026-10-20.
+  expect(cards).toEqual(["pricing plan card", "pricing plan card"]);
 });
 
 test("bands: the kitchen display on navy, the final call to action on saffron", async ({ page }) => {

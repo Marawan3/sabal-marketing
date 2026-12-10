@@ -74,23 +74,27 @@ test("homepage carries the headline; the lifecycle walkthrough lives on /how-it-
 });
 
 test("pricing copy matches the service fee clause in /terms", async ({ request }) => {
-  // SPEC section 2, rule 1: diners pay 5%, restaurants pay $0, copy matches /terms.
-  expect(SERVICE_FEE_CLAUSE).toContain(copy.pricing.body);
-  const pricing = await (await request.get("/pricing")).text();
-  expect(pricing).toContain(copy.pricing.body);
-  // The homepage card is the short form. Each of its points restates the clause.
+  // SPEC section 2, rule 1: the restaurant pays its plan ($99 or $199 a month), the customer pays 5%,
+  // and the copy matches /terms (owner, 2026-12-10).
   const clause = SERVICE_FEE_CLAUSE.toLowerCase();
-  expect(clause).toContain("free to the restaurant");
-  expect(clause).toContain("no monthly charge, no setup fee, and no per-order commission charged to the restaurant");
+  expect(clause).toContain("$99 a month for standard or $199 a month for plus");
+  expect(clause).toContain("no setup fee and no per-order commission charged to the restaurant");
   expect(clause).toContain("the customer pays a service fee of 5% of the order");
   expect(clause).toContain("shown to the customer at checkout before payment is taken");
-  expect(copy.pricing.points).toEqual([
-    "No monthly charge, no setup fee, no commission.",
-    "Customers pay a 5% service fee, shown at checkout before they pay.",
-  ]);
+  expect(clause).not.toContain("free to the restaurant");
+  // The plan cards and the line under them (homepage and /pricing) are the short form.
+  const pricing = await (await request.get("/pricing")).text();
   const home = await (await request.get("/")).text();
-  expect(home).toContain(copy.pricing.line);
-  for (const point of copy.pricing.points) expect(home).toContain(point);
+  for (const html of [home, pricing]) {
+    for (const plan of copy.pricing.plans) {
+      expect(html).toContain(plan.name);
+      expect(html).toContain(plan.price);
+    }
+    expect(html).toContain(copy.pricing.note);
+  }
+  expect(copy.pricing.plans.map((plan) => plan.price)).toEqual(["$99", "$199"]);
+  expect(copy.pricing.note).toContain("5% service fee at checkout");
+  expect(copy.pricing.note).toContain("No setup fee. No commission.");
 });
 
 test("no Coming Soon labels anywhere", async ({ request }) => {

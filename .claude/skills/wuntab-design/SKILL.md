@@ -266,6 +266,34 @@ their reasoning. Where they disagree with this section, this section wins.
     closes it and focuses the menu button.
   - **Desktop panels:** focus goes back to the button only after Escape.
 
+## 0g. Pricing clarity and the call form, 2026-12-10 (overrides 0, 0b, 0e and 6 where they conflict)
+
+- **Plan cards (home "What it costs you" and /pricing), PR #72:** two cards, Standard
+  $99/month and Plus $199/month, from `copy.pricing.plans`, drawn by
+  `src/components/price-card.tsx` (`[data-plans]`, each `li[data-plan]`). The Plus list
+  starts with "Everything in Standard, plus:". Cards: white, 1px ink border, 20px radius,
+  no shadow, no "Most popular" label. Stacked on phones, Standard first; side by side from
+  md. No comparison table. They replace #71's three fee cards ($0 · No commission · 5%),
+  which never shipped. These are the only cards on the homepage.
+- **Under the cards:** one note line (`copy.pricing.note`, `p[data-plans-note]`): "Customers
+  pay a 5% service fee at checkout, shown before they pay. No setup fee. No commission.
+  Cancel anytime." Then Get Started, then the receipt showing where the 5% goes. On the
+  homepage the receipt shows from md only (`visualFromMd`), so the phone page stays under its
+  height ratchet at 375 (`tests/phone.spec.ts`); /pricing shows it at every width.
+- **Hero trust line:** "Plans from $99 a month · No commission · No setup fee". Three lines
+  below 340px, two from 340 to 519, one from 520 (`tests/trust-line.ts`). This overrides the
+  "$0" trust line and the $0 card in 0d and 0e.
+- **Never** "commission-free"; say "No commission".
+- **Step 2 of how it works:** "Orders go into your POS and print on your kitchen printer."
+  Nothing may say or show that WunTab supplies a tablet or other hardware. Alt text says
+  "screen", not "tablet". The kitchen display visual stays: it is a screen the restaurant owns.
+- **Call form (`/contact?intent=call`):** name, phone, restaurant (required), then email and the
+  message (optional; the message keeps its prefilled line). The phone takes digits only, at most
+  10, shown as (305) 555-0123; a pasted "+1 (305) 555-0123" keeps the 10 digits. A part-typed
+  number shows "Enter all 10 digits"; the server refuses anything but 10 US digits. Plain
+  `/contact` keeps email required and phone optional. Both forms' rules live in
+  `src/lib/contact.ts` (`contactForms`).
+
 ## 1. What we are designing for
 
 **Wuntab** builds and runs an independent restaurant's own website with online ordering.
@@ -401,9 +429,11 @@ mobile menu stays.
    print in your kitchen, you keep the money.
 5. **What you get.** A two-column checklist with short plain lines. Not six identical
    cards. Group under two headings: "Getting found" and "Taking orders."
-6. **What it costs you.** One ticket panel. "$0" in stat size, "Nothing. Wuntab is
-   free for the restaurant.", one paragraph on the diner's 5% at checkout, the button.
-   See section 8.
+6. **What it costs you.** Two plan cards (owner, 2026-12-10): Standard $99 a month and
+   Plus $199 a month. Stacked on phones, Standard first; side by side from md. The Plus
+   list opens with "Everything in Standard, plus:". One note line under both cards (the
+   customer's 5% at checkout, no setup fee, no commission, cancel anytime), the button,
+   the receipt. No comparison table on phones, no "most popular" label. See section 8.
 7. **What we don't promise.** A small, quiet text block. We can't guarantee the top
    spot on Google. We can make sure Google can read every dish. That is what we promise.
    This section is brand. Keep it.
@@ -434,19 +464,23 @@ Only these numbers may appear on the site. Never invent another.
 | Allowed                                                      | How to say it                                   |
 |--------------------------------------------------------------|-------------------------------------------------|
 | 3 taps and 2 fields from menu to payment                     | "Three taps and two boxes to pay."              |
-| $0 for the restaurant                                        | "Nothing. Wuntab is free for the restaurant."   |
+| $99 a month (Standard), $199 a month (Plus), owner 2026-12-10 | "Standard is $99 a month and Plus is $199 a month." |
+| 500 (Standard) and 2,000 (Plus) marketing texts a month     | "500 marketing texts a month"                   |
+| One text is up to 160 characters; longer counts as two, with a picture three | The owner's FAQ answer, word for word |
 | 5% online service fee, paid by the diner at checkout         | "They pay a 5% service fee at checkout. It's shown before they pay." |
 | 15% default tip with "None" always visible                   | "Tip starts at 15%. No tip is always an option."|
 | Marketplaces often take 20 to 30% of an order (from the brief) | Category claim with "often" or "up to". Never a named company. Confirm with Marawan before publish. |
 
-**Pricing (confirmed by Marawan 2026-09-05):** the restaurant pays nothing. The diner
-pays a 5% online service fee, added at checkout and shown plainly before they pay.
-That replaces both the earlier "flat monthly, no commission" direction and the old
-"$0 service fees for diners" line. Do not write "commission-free". Do not write "no
-fees". Say "free for the restaurant" and "the diner pays 5% at checkout". The honesty
-angle is that the fee is visible, not that it does not exist.
+**Pricing (owner decision, 2026-12-10, replaces 2026-09-05):** two plans, Standard
+$99 a month and Plus $199 a month. Both: no setup fee, no commission, month to month,
+and the customer pays a 5% service fee shown at checkout. Plus adds the restaurant's
+own app in the App Store and Google Play, push notifications, and 2,000 marketing texts
+instead of 500. Never say "free for the restaurant", "$0 for the restaurant" or "you
+pay nothing" again; `npm run honesty` fails on them and on any other monthly price or
+text allowance. Do not mention yearly billing or existing restaurants' terms. Do not
+write "commission-free" or "no fees". The CTA on pricing is "Get Started".
 
-Never: a monthly dollar amount, customer counts, testimonials, quotes, logos of
+Never: a monthly dollar amount other than $99 and $199, customer counts, testimonials, quotes, logos of
 restaurants, "trusted by", "#1", ranking promises, "guaranteed", star ratings,
 review schema, countdowns, or "only N spots left".
 
@@ -589,5 +623,5 @@ Don't
 - Stock photos, icon grids, illustrations of people, emoji.
 - Testimonials, logos, "trusted by", star ratings, countdowns, popups.
 - Jargon. Competitor names. "Sabal". "Commission-free". Invented numbers.
-- Monthly prices, a "coming soon" price slot, or "no fees" (the diner pays 5%).
+- Monthly prices other than $99 and $199, a "coming soon" price slot, "most popular", or "no fees" (the diner pays 5%).
 - An input with no type rule, or `type="number"` (it lets "e", "-" and "." through).

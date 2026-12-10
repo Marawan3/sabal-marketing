@@ -67,6 +67,38 @@ for (const file of files) {
   }
 }
 
+/**
+ * Pricing numbers (owner, 2026-12-10; COPY.md "Allowed numbers"). A monthly
+ * price may only be $99 (Standard) or $199 (Plus), and a monthly text
+ * allowance only 500 (Standard) or 2,000 (Plus). The old "free for the
+ * restaurant" claims are gone for good. src/lib/legal.ts is left to the legal
+ * tests: its wording changes only with the owner's written approval.
+ */
+const PRICES = new Set(["99", "199"]);
+const TEXTS = new Set(["500", "2,000"]);
+const RETIRED = [/free for the restaurant/i, /free to the restaurant/i, /\$0 for the restaurant/i, /\$0\/month/i, /you pay nothing/i];
+for (const file of files) {
+  const rel = path.relative(process.cwd(), file);
+  if (rel === path.join("src", "lib", "legal.ts")) continue;
+  const text = await readFile(file, "utf8");
+  for (const match of text.matchAll(/\$(\d[\d,]*)(?:\.\d+)?\s*(?:a month|\/month|\/mo\b|per month)/gi)) {
+    if (PRICES.has(match[1])) continue;
+    bannedHits += 1;
+    console.error(`PRICE ${rel}: ${match[0]} (only $99 or $199 a month)`);
+  }
+  for (const match of text.matchAll(/\b(\d[\d,]*)\s+(?:marketing\s+)?texts?\s+(?:a|per)\s+month/gi)) {
+    if (TEXTS.has(match[1])) continue;
+    bannedHits += 1;
+    console.error(`TEXTS ${rel}: ${match[0]} (only 500 or 2,000 a month)`);
+  }
+  for (const pattern of RETIRED) {
+    for (const match of text.matchAll(new RegExp(pattern, "gi"))) {
+      bannedHits += 1;
+      console.error(`RETIRED ${rel}: ${match[0]}`);
+    }
+  }
+}
+
 if (bannedHits > 0) {
   process.exit(1);
 }

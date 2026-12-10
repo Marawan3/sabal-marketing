@@ -3,7 +3,8 @@
  * Product-page copy lives in catalog.ts.
  *
  * Rules: docs/marketing-site/SPEC.md section 2 (as amended 2026-10-02).
- * - Pricing: diners pay a 5% service fee, restaurants pay $0. Matches /terms.
+ * - Pricing (owner, 2026-12-10): Standard $99 a month, Plus $199 a month, no
+ *   setup fee, no commission; customers pay a 5% service fee at checkout.
  * - Payments: each restaurant has its own payment account and is the
  *   merchant of record. WunTab is never described as the processor.
  * - No invented testimonials, logos, customer counts or performance numbers.
@@ -26,14 +27,11 @@ export const copy = {
     line: "Your website, online ordering, delivery, and marketing, built and run for you.",
     inputLabel: "Your restaurant's name",
     /**
-     * The trust line over the headline (owner, 2026-10-20: it took in the $0
-     * card's 5%, and "Your customers, your data" moved to the founding
-     * section). Sources: "$0 for the restaurant" and "Customers pay 5% at
-     * checkout" are SERVICE_FEE_CLAUSE (legal.ts), so the hero's pricing
-     * matches /terms; "No lock-in" is /terms 4.2 (you may end the agreement
-     * at any time) and the "monthly fee or a contract" answer below.
+     * The trust line over the headline, word for word from the owner's
+     * pricing decision of 2026-12-10 (Standard from $99 a month, no
+     * commission, no setup fee).
      */
-    trust: "$0 for the restaurant · Customers pay 5% at checkout · No lock-in",
+    trust: "Plans from $99 a month · No commission · No setup fee",
     /** The hero animation: one sentence for screen readers, and its pause button. */
     demo: {
       description:
@@ -51,7 +49,7 @@ export const copy = {
     storefront:
       "An animation: the demo restaurant's own website, with a photo of its pizza oven and its featured dishes with photos and prices, then a tap on Order online that opens the menu.",
     kitchen:
-      "An animation of the kitchen display on a tablet: tickets in New, Preparing and Ready with running timers, and one order moving from New to Preparing.",
+      "An animation of the kitchen display on a screen: tickets in New, Preparing and Ready with running timers, and one order moving from New to Preparing.",
     dashboard:
       "The demo restaurant's dashboard: net sales for the last 30 days with the daily sales line, orders and average order.",
     search:
@@ -123,7 +121,7 @@ export const copy = {
     example: { orders: 60, value: 30, note: "Example — change these" },
     low: 15,
     high: 30,
-    assumption: "Third-party apps charge 15–30% commission; we charge the restaurant $0.",
+    assumption: "Third-party apps charge 15–30% commission; WunTab charges no commission.",
   },
   /** The one dark band on the homepage. The line restates the Kitchen Display entry in catalog.ts. */
   kitchen: {
@@ -141,7 +139,7 @@ export const copy = {
     heading: "How it works",
     items: [
       { title: "We build your site", line: "Your website and menu, built and loaded by us." },
-      { title: "We connect your kitchen", line: "Orders go into your POS, or to a kitchen printer." },
+      { title: "We connect your kitchen", line: "Orders go into your POS and print on your kitchen printer." },
       { title: "You say yes", line: "You look it over, then customers start ordering." },
     ],
   },
@@ -171,18 +169,48 @@ export const copy = {
   },
   pricing: {
     heading: "What it costs you",
-    stat: "$0",
-    line: "WunTab is free for the restaurant.",
-    /** Same terms as SERVICE_FEE_CLAUSE in src/lib/legal.ts. */
-    /** The homepage card: the same terms as the clause, shortened. */
-    points: [
-      "No monthly charge, no setup fee, no commission.",
-      "Customers pay a 5% service fee, shown at checkout before they pay.",
+    /**
+     * The two plans, Standard first (owner, 2026-12-10). Prices, text
+     * allowances and every included line are the owner's; the summaries
+     * restate the hero line and the Plus list. No "most popular" label.
+     */
+    plans: [
+      {
+        name: "Standard",
+        price: "$99",
+        period: "a month",
+        summary: "Your website, online ordering, and marketing, built and run for you.",
+        items: [
+          "Your website on your own web address, with SEO",
+          "Online ordering: pickup, scheduled orders, and delivery",
+          "Catering requests",
+          "Rewards program",
+          "POS connection, with orders printing on your kitchen printer",
+          "Reports",
+          "Email campaigns to your guest list",
+          "500 marketing texts a month",
+        ],
+      },
+      {
+        name: "Plus",
+        price: "$199",
+        period: "a month",
+        summary: "Standard, with your own app for your customers.",
+        lead: "Everything in Standard, plus:",
+        items: [
+          "Your own app in the App Store and Google Play",
+          "Push notifications to people who use your app",
+          "2,000 marketing texts a month",
+        ],
+      },
     ],
-    body: "There is no monthly charge, no setup fee, and no per-order commission charged to the restaurant. When a customer places an online order, the customer pays a service fee of 5% of the order. The fee is shown to the customer at checkout before payment is taken.",
+    /** Under both plan cards, word for word from the owner (2026-12-10). */
+    note: "Customers pay a 5% service fee at checkout, shown before they pay. No setup fee. No commission. Cancel anytime.",
+    /** /pricing's answer to `termsQuestion`, word for word from the owner (2026-12-10). */
+    body: "Standard is $99 a month and Plus is $199 a month. There is no setup fee and no commission on your orders. Your customers pay a 5% service fee, shown at checkout before they pay.",
     more: "Questions about delivery, catering, or several locations? Talk to us and we will walk through it.",
     /**
-     * /pricing's comparison, under the $0 card (owner, 2026-10-13). Every
+     * /pricing's comparison, under the plan cards (owner, 2026-10-13). Every
      * cell's source is in COPY.md: WunTab's are /terms and the privacy
      * policy; the apps' are the largest delivery app's own public merchant
      * and help pages (never named here). "Who gets paid" describes the
@@ -197,7 +225,7 @@ export const copy = {
       rows: [
         {
           label: "What the restaurant pays per order",
-          us: "$0. No monthly charge, no setup fee, no commission.",
+          us: "No commission on any order. Your plan is a set price: $99 or $199 a month.",
           them: "15–30% commission on each delivery order.",
         },
         {
@@ -225,6 +253,33 @@ export const copy = {
     /** /pricing asks these; the answers are `body` and `more`. */
     termsQuestion: "What exactly are the terms?",
     moreQuestion: "What about delivery, catering, or several locations?",
+    /** /pricing's own questions, word for word from the owner (2026-12-10). */
+    faq: [
+      {
+        question: "What's the difference between Standard and Plus?",
+        answer:
+          "Plus adds your own app in the App Store and Google Play, push notifications to people who use it, and 2,000 marketing texts a month instead of 500.",
+      },
+      {
+        question: "What counts as one text?",
+        answer:
+          "One text up to 160 characters. A longer text counts as two, and a text with a picture counts as three. Unused texts don't carry over. If you run out, marketing texts pause until next month. Order updates to your customers never count.",
+      },
+      {
+        question: "Do I need to buy hardware?",
+        answer:
+          "No. We don't supply a tablet, and you don't need to buy one. WunTab connects to your POS, and your online orders print on your kitchen printer like any other order.",
+      },
+      {
+        question: "Can customers pay in cash?",
+        answer: "Not today. Orders on your website are paid online at checkout.",
+      },
+      {
+        question: "What if an order is cancelled or refunded?",
+        answer:
+          "If an order is cancelled, the customer isn't charged. If you refund an order in full, the customer gets everything back, including the 5%.",
+      },
+    ],
   },
   faq: {
     heading: "Questions owners ask",
@@ -252,7 +307,7 @@ export const copy = {
       {
         question: "Is there a monthly fee or a contract?",
         answer:
-          "No. WunTab is free for the restaurant: no monthly charge, no setup fee, and no per-order commission. The customer pays a 5% service fee on online orders, and you can leave any time.",
+          "There is a monthly fee: $99 for Standard or $199 for Plus. There is no contract. You pay month to month and can cancel anytime.",
       },
       {
         question: "Do my customers see the 5%?",
@@ -300,7 +355,7 @@ export const copy = {
     headline: "Send us a message.",
     line: "Tell us about your restaurant. We reply within one business day.",
     fields: { name: "Your name", restaurant: "Restaurant", phone: "Phone", email: "Email", message: "Message" },
-    /** Under the phone box when it holds part of a number (owner, 2026-11-18). The phone stays optional. */
+    /** Under the phone box when it holds part of a number (owner, 2026-11-18). */
     phoneIncomplete: "Enter all 10 digits",
     send: "Send message",
     sending: "Sending",
@@ -308,7 +363,11 @@ export const copy = {
     failed: "We couldn't send your message. Please email us instead:",
     /** Only while Get Started goes somewhere else (a scheduling link). */
     call: "Rather talk? Book a 20-minute call.",
-    /** /contact?intent=call: the page as a call request. The message stays editable; the phone stays optional. */
+    /**
+     * /contact?intent=call: the page as a call request. Phone-first (owner,
+     * 2026-12-10): the phone is required and comes after the name; the email
+     * and the message are optional, and the message keeps this line.
+     */
     callIntent: {
       headline: "Book a 20-minute call.",
       line: "Tell us how to reach you. We'll set up a time and show WunTab on your own menu.",

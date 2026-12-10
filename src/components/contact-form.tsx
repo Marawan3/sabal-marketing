@@ -4,7 +4,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { buttonBase } from "./cta-link";
 import { RuleInput, RuleTextarea } from "./rule-input";
 import { copy } from "@/lib/copy";
-import { contactFields, contactLimits, contactRules, contactTrap, type ContactField, type ContactIntent } from "@/lib/contact";
+import { contactForms, contactLimits, contactRules, contactTrap, isRequired, type ContactField, type ContactIntent } from "@/lib/contact";
 
 const t = copy.contact;
 
@@ -16,7 +16,7 @@ const autoCompletes: Record<ContactField, string> = {
   message: "off",
 };
 
-/** A phone box holding part of a number: some digits, not all 10. Empty is fine; the phone is optional. */
+/** A phone box holding part of a number: some digits, not all 10. Empty is the required attribute's business. */
 const partPhone = (value: string) => value !== "" && contactRules.phone.parse(value) === null;
 
 /**
@@ -24,9 +24,13 @@ const partPhone = (value: string) => value !== "" && contactRules.phone.parse(va
  * /api/contact, which emails hello@. On success it says when we reply; if
  * sending fails it gives the address, so nothing is lost.
  *
- * As a call request (intent "call", from Get Started) the message starts
- * filled in and stays editable, and the phone says what it is for. The
- * intent goes along in a hidden field; `restaurant` prefills its field.
+ * The boxes, their order and which are required come from the intent
+ * (contactForms in src/lib/contact.ts), and the handler checks the same.
+ * As a call request (intent "call", from Get Started) the form is
+ * phone-first (owner, 2026-12-10): name, phone, restaurant, then the
+ * optional email and message. The message starts filled in and stays
+ * editable, and the phone says what it is for. The intent goes along in a
+ * hidden field; `restaurant` prefills its field.
  *
  * Every box but the email has its rule (src/lib/contact.ts), and the handler
  * checks again with the same rules. The phone keeps 10 digits at most and
@@ -71,15 +75,13 @@ export function ContactForm({ email, intent = "message", restaurant = "" }: { em
   const field = "mt-2 block w-full rounded-[12px] border border-ink-muted bg-paper px-3 text-body text-ink focus-visible:border-ink";
   return (
     <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2 sm:gap-x-6">
-      {contactFields.map((name) => {
-        const { required, max } = contactLimits[name];
-        const forCall = intent === "call" && name === "phone";
-        // For a call the phone's label says what it is for; it stays optional.
-        const label = forCall ? (
-          t.callIntent.phone
-        ) : (
+      {contactForms[intent].order.map((name) => {
+        const { max } = contactLimits[name];
+        const required = isRequired(intent, name);
+        // For a call the phone's label says what it is for.
+        const label = (
           <>
-            {t.fields[name]}
+            {intent === "call" && name === "phone" ? t.callIntent.phone : t.fields[name]}
             {required ? null : <span className="font-normal text-ink-muted"> (optional)</span>}
           </>
         );

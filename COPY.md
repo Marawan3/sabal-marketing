@@ -4,17 +4,32 @@ Marawan signs off before production. Source of truth in code: `src/lib/copy.ts` 
 
 This file mirrors the homepage as rebuilt in the design pass of 2026-10-07. Every line restates something already in the catalog, the FAQ or the service fee clause in `/terms`. Nothing new is claimed.
 
+## Allowed numbers: pricing (owner decision, 2026-12-10)
+
+These are the only pricing numbers the site may use. `scripts/honesty-check.mjs` fails on any other monthly price or monthly text allowance, and on the retired "free for the restaurant", "$0 for the restaurant", "$0/month" and "You pay nothing".
+
+| Number | What it is | Source |
+|---|---|---|
+| $99 | Standard, per month | Owner, 2026-12-10 |
+| $199 | Plus, per month | Owner, 2026-12-10 |
+| 500 | Marketing texts a month on Standard | Owner, 2026-12-10 |
+| 2,000 | Marketing texts a month on Plus | Owner, 2026-12-10 |
+| 5% | Service fee the customer pays at checkout, shown before they pay | Owner, 2026-12-10 (unchanged since 2026-09-05) |
+| 160 | Characters in one text | Owner's answer to "What counts as one text?", 2026-12-10 |
+| two, three | A longer text counts as two; a text with a picture counts as three | The same answer |
+
+Both plans: no setup fee, no commission, month to month. No yearly billing is mentioned, and nothing about existing restaurants' terms.
+
 ## a. Hero
 
-**Trust line (2026-10-20), over the headline, after a navy dot:** $0 for the restaurant · Customers pay 5% at checkout · No lock-in
-- It took in the $0 card's 5%, so the hero's pricing still matches /terms. "Your customers, your data" moved to the founding section. *(Was, 2026-10-13: $0 for the restaurant · No lock-in · Your customers, your data.)*
+**Trust line (owner, 2026-12-10), over the headline, after a navy dot:** Plans from $99 a month · No commission · No setup fee
+- *(Was, 2026-10-20 to 2026-12-10: $0 for the restaurant · Customers pay 5% at checkout · No lock-in. Was, 2026-10-13: $0 for the restaurant · No lock-in · Your customers, your data.)* "Your customers, your data" moved to the founding section.
 - Each fact stays whole, and a dot never starts or ends a line at any width from 320 to 1280 (owner, 2026-10-20):
   - from 520px wide, one line;
-  - from 340 to 519px, two lines: "$0 for the restaurant", with no dot after it, then "Customers pay 5% at checkout · No lock-in";
+  - from 340 to 519px, two lines: "Plans from $99 a month", with no dot after it, then "No commission · No setup fee";
   - below 340px, one fact a line, with no dots.
-  - The owner asked for the split below 480px. The whole line is 452px wide and needs a screen at least 484px wide (with the 16px margins), so at 480 to 483 a dot would end the first line. The split runs to 519px, which leaves a margin for browsers that set the text a little wider.
-- *$0 for the restaurant:* the service fee clause in /terms ("Wuntab is free to the restaurant").
-- *No lock-in:* /terms 4.2 ("You may end this agreement at any time, for any reason or none"). The owner chose "No lock-in" over "No contract" (PR #29), since /terms is itself an agreement.
+  - The breakpoints were set for the old, longer line (2026-10-20) and are kept; the new line is shorter, so each fact still stays whole.
+- *Plans from $99 a month, No commission, No setup fee:* the owner's pricing decision of 2026-12-10, and the service fee clause in /terms (draft update awaiting the owner's written approval).
 - *Your customers, your data:* /terms 1.2 ("What is yours: ... your customer list. Those stay yours throughout and you can take them with you").
 
 **Headline:** More direct orders. More repeat customers. One platform.
@@ -23,7 +38,7 @@ This file mirrors the homepage as rebuilt in the design pass of 2026-10-07. Ever
 
 **Input:** Your restaurant's name (80 characters at most, 2026-11-19) · **Button:** Get Started (goes to the /contact form as a call request, with the name in its Restaurant field; 2026-10-19)
 
-**The small card under the name field is gone (2026-10-20):** it said "**$0/month for the restaurant.** Customers pay 5% at checkout.", which the trust line now says. The full pricing section stays lower down.
+**The small card under the name field is gone (2026-10-20):** it held the old free-for-the-restaurant line and the 5%. The full pricing section stays lower down.
 
 **Under the name box, centred (2026-10-19):** See a live restaurant ↗ Demo restaurant *(to demo.wuntab.com, in a new tab; see Demo link below)*
 
@@ -47,6 +62,8 @@ The two lines that left the tabs are in the FAQ: "Search engines can read every 
 
 **Every order on one screen in your kitchen.** Orders show up in the order they came in, and your team moves each one from new to ready. · *Visual: the kitchen board.*
 
+**Screen readers hear (2026-12-10):** "An animation of the kitchen display on a screen: …" (was "on a tablet", since we don't supply one).
+
 ## c. Everything you need to sell direct.
 
 From 768px: four rows, each the product's name (the link) and its page's headline, with the product's visual. The "More about …" links went on 2026-10-13 to make room for the calculator; the name is the link now.
@@ -66,28 +83,60 @@ On phones (2026-10-19): a row of four cards you swipe, the next one peeking at t
 - **Delivery-app orders per week** · **Average order value** ($ before the box). Both open on the owner's example, 60 orders and $30 (2026-10-19; until then both were empty), and both bring up the number keypad on phones (with a decimal point for the order value since 2026-11-19).
 - **What the boxes take (2026-11-19):** orders a week are a whole number, 0 to 9,999, digits only. The average order is $0 to $999.99, with two decimals at most. Letters, minus signs, "e" and a second point never stay in either box: typing "6a0.5e" gives 605, and "30.999" gives 30.99.
 - **Estimated commission kept each year:** Between $X and $Y (orders × average order × 52 weeks × 15%, and × 30%), in larger, bolder type since 2026-10-19. On load: **Between $14,040 and $28,080**. With a box emptied: "Enter both numbers to see the range."
-- Under it: Third-party apps charge 15–30% commission; we charge the restaurant $0.
+- Under it: Third-party apps charge 15–30% commission; WunTab charges no commission. *(Was, until 2026-12-10: "...; we charge the restaurant $0.")*
 
 Source for 15–30% (kept here, never named on the site): the largest delivery app's own US merchant pricing page lists 15%, 25% and 30% commission on delivery orders for its Basic, Plus and Premier plans (merchants.doordash.com/en-us/products/pricing, read 2026-10-13). Uber Eats' plans now run 20–30% (Restaurant Dive, "Uber Eats increases marketplace fees"). Pickup orders on the apps cost less (about 6–10%), so the range describes delivery orders, which is what the first box asks for.
 
 ## d. How it works
 
 1. **We build your site.** Your website and menu, built and loaded by us.
-2. **We connect your kitchen.** Orders go into your POS, or to a kitchen printer.
+2. **We connect your kitchen.** Orders go into your POS and print on your kitchen printer. *(2026-12-10, owner, on every page that shows the steps: no copy may imply WunTab supplies a tablet or other hardware. Was: "Orders go into your POS, or to a kitchen printer.")*
 3. **You say yes.** You look it over, then customers start ordering.
 
 Link: See how it works
 
 ## e. What it costs you
 
-**$0** · WunTab is free for the restaurant.
+**Two plan cards (owner, 2026-12-10), the only cards on the homepage.** Stacked full width on phones, Standard first; side by side from 768px. No comparison table on phones and no "most popular" label.
 
-- No monthly charge, no setup fee, no commission.
-- Customers pay a 5% service fee, shown at checkout before they pay.
+**Standard** · **$99** a month · Your website, online ordering, and marketing, built and run for you.
+- Your website on your own web address, with SEO
+- Online ordering: pickup, scheduled orders, and delivery
+- Catering requests
+- Rewards program
+- POS connection, with orders printing on your kitchen printer
+- Reports
+- Email campaigns to your guest list
+- 500 marketing texts a month
 
-Get Started · See pricing. *Visual beside the $0: the receipt for the hero's order (subtotal $12.00, Service fee (5%) $0.60, tax $0.78, tip $2.40, total $15.78).*
+**Plus** · **$199** a month · Standard, with your own app for your customers.
+- *Everything in Standard, plus:*
+- Your own app in the App Store and Google Play
+- Push notifications to people who use your app
+- 2,000 marketing texts a month
 
-`/pricing`: the same card and receipt. The full clause, word for word, is the first question in its FAQ (**What exactly are the terms?**), and the old closing line is **What about delivery, catering, or several locations?** → "Questions about delivery, catering, or several locations? Talk to us and we will walk through it."
+Under both cards, one line (owner's words): Customers pay a 5% service fee at checkout, shown before they pay. No setup fee. No commission. Cancel anytime.
+
+Get Started · See pricing. *Visual under the line: the receipt for the hero's order (subtotal $12.00, Service fee (5%) $0.60, tax $0.78, tip $2.40, total $15.78).*
+
+*Was (2026-12-10, PR #71, never merged):* three fee cards, $0 · No commission · 5%. *Was (until then):* one card, "$0 · WunTab is free for the restaurant", two lines, and the receipt. We never write "commission-free".
+
+`/pricing`: the same two cards, the line and the receipt, with Get Started only (no "See pricing" on the pricing page). Its FAQ opens with the owner's four answers, word for word (also in the page's FAQ schema):
+
+- **What exactly are the terms?** Standard is $99 a month and Plus is $199 a month. There is no setup fee and no commission on your orders. Your customers pay a 5% service fee, shown at checkout before they pay.
+- **Is there a monthly fee or a contract?** There is a monthly fee: $99 for Standard or $199 for Plus. There is no contract. You pay month to month and can cancel anytime. *(The homepage FAQ doesn't ask it; the solution pages share this answer.)*
+- **What's the difference between Standard and Plus?** Plus adds your own app in the App Store and Google Play, push notifications to people who use it, and 2,000 marketing texts a month instead of 500.
+- **What counts as one text?** One text up to 160 characters. A longer text counts as two, and a text with a picture counts as three. Unused texts don't carry over. If you run out, marketing texts pause until next month. Order updates to your customers never count.
+
+The closing question stays **What about delivery, catering, or several locations?** → "Questions about delivery, catering, or several locations? Talk to us and we will walk through it."
+
+**/pricing FAQ, three more questions (owner's words, 2026-12-10, kept):**
+
+- **Do I need to buy hardware?** No. We don't supply a tablet, and you don't need to buy one. WunTab connects to your POS, and your online orders print on your kitchen printer like any other order.
+- **Can customers pay in cash?** Not today. Orders on your website are paid online at checkout.
+- **What if an order is cancelled or refunded?** If an order is cancelled, the customer isn't charged. If you refund an order in full, the customer gets everything back, including the 5%.
+
+Nothing about card processing rates.
 
 ## f. What we believe
 
@@ -101,7 +150,7 @@ Built but empty: `src/lib/stories.ts`. Each entry is a real restaurant, a real r
 
 FAQ (`copy.faq` in `src/lib/copy.ts`), with one question added on 2026-10-13: **Can search engines read my menu?** Yes. Every dish and price is in the page itself, so search engines can read them. Nobody can promise rankings, and we don't.
 
-Since the upgrade of 2026-10-13 the homepage leaves out four questions the page already answers: **Is there a monthly fee or a contract?** and **Do my customers see the 5%?** (the trust line, and until 2026-10-20 the $0 card), **Does it work with my POS?** and **Do I have to set anything up myself?** (the how-it-works steps). The solution pages still ask them.
+Since the upgrade of 2026-10-13 the homepage leaves out four questions the page already answers: **Is there a monthly fee or a contract?** and **Do my customers see the 5%?** (the pricing section, and until 2026-10-20 the hero's price card), **Does it work with my POS?** and **Do I have to set anything up myself?** (the how-it-works steps). The solution pages still ask them.
 
 **Final band (every page but /contact), 2026-10-13:** **Take control of your restaurant's direct business.** · Get Started · See a live restaurant ↗ Demo restaurant (2026-10-19) · *under that:* 20-minute call. We show WunTab on your own menu. No pressure. · Or send a message (→ /contact; left out since 2026-10-19 while Get Started itself goes to the /contact form). The line that used to sit above the button ("A short call. We will show you WunTab on your own menu.") and the homepage's "or email hello@wuntab.com" went: the new line says the same, and the email is on /contact, /about and in the footer.
 
@@ -153,7 +202,7 @@ Then **Works with** as one row of links, then the FAQ. The FAQ now also asks:
 - *Was (2026-10-13):* four columns, Product (every product page, then How it works and Pricing), Solutions, Company (About, Contact) and Legal (Terms, Privacy). Under them sat the logo and © year, then hello@wuntab.com and Or send a message.
 
 **On phones (2026-10-19; top trimmed 2026-10-20):**
-- The logo. The $0 line, Get Started and See a live restaurant went from here on 2026-10-20: the final band right above has them. On /contact, which has no final band, Get Started is in the header.
+- The logo. The price line, Get Started and See a live restaurant went from here on 2026-10-20: the final band right above has them. On /contact, which has no final band, Get Started is in the header.
 - Five closed groups, the Product menu's three and then two more (2026-10-20; there were six, Sell, Grow, Operate and Scale before them):
   - **Your website:** Restaurant Websites, Online Menu, Restaurant SEO, Loyalty Program.
   - **Your orders:** Online Ordering, Delivery, Catering, Recommended Add-ons, Payments.
@@ -228,9 +277,10 @@ Removed from the catalog with this change: the "Catering Businesses" solution (i
 ## /contact (new, 2026-10-13)
 
 - **Send us a message.** Tell us about your restaurant. We reply within one business day. · hello@wuntab.com · Rather talk? Book a 20-minute call. (That last link shows only while Get Started goes somewhere other than this form; since 2026-10-19 it comes here, so it is hidden.)
-- Form: Your name, Restaurant, Phone (optional), Email, Message · **Send message**
+- Form: Your name, Restaurant, Phone (optional), Email, Message · **Send message**. Name, restaurant, email and message are required.
 - **Phone box (2026-11-19):** digits only, 10 at most, shown as (305) 555-0123 while you type. A pasted "+1 (305) 555-0123" becomes the same 10 digits. Left with part of a number (moving on to another box, or pressing Send), a line under the box says **Enter all 10 digits**, and the message isn't sent until the number is whole or the box is empty. The email to hello@ shows the phone as (305) 555-0123.
-- **As a call request** (/contact?intent=call, where every Get Started goes, 2026-10-19): **Book a 20-minute call.** Tell us how to reach you. We'll set up a time and show WunTab on your own menu. · The Restaurant field holds the name typed in the hero, if any · Message starts as "I'd like a 20-minute call. Best time to reach me: " and stays editable · the phone field reads **Phone (for the call)** and stays optional. The email to hello@ is headed "Call request: name, restaurant" (otherwise "Website message: name, restaurant") and starts with an "Intent:" line.
+- **As a call request** (/contact?intent=call, where every Get Started goes, 2026-10-19): **Book a 20-minute call.** Tell us how to reach you. We'll set up a time and show WunTab on your own menu. · The Restaurant field holds the name typed in the hero, if any · Message starts as "I'd like a 20-minute call. Best time to reach me: " and stays editable · the phone field reads **Phone (for the call)**. The email to hello@ is headed "Call request: name, restaurant" (otherwise "Website message: name, restaurant") and starts with an "Intent:" line.
+- **The call form, phone-first (owner, 2026-12-10):** fields in this order: Your name, **Phone (for the call)**, Restaurant, **Email (optional)**, **Message (optional)** (it keeps its prefilled line). Name, phone and restaurant are required. The phone box works as above; left empty, the browser's own "fill in this field" stops the send. The server refuses a call request without a phone, and any phone that isn't 10 US digits. With no email, the email to hello@ says "Email: (not given)" and has no reply-to. Plain /contact is unchanged: email required, phone optional. The rules for both forms live in `src/lib/contact.ts` (`contactForms`).
 - Sent: Thanks. Your message is on its way. We reply within one business day.
 - If sending fails: We couldn't send your message. Please email us instead: hello@wuntab.com
 
@@ -277,17 +327,17 @@ The customer row (`src/components/customer-stories.tsx`) stays built for when th
 
 **What we believe** is the owner's text, word for word:
 - **Your customers should be yours.** When someone orders from your restaurant, you should know who they are and be able to reach them again. Marketplaces keep that relationship for themselves. We hand it to you.
-- **A restaurant shouldn't pay to sell its own food.** We charge the restaurant nothing. Customers pay a small fee at checkout, so we only earn when you sell. If you don't grow, neither do we.
+- **A restaurant shouldn't pay to sell its own food.** We take no commission on your orders. You pay a set monthly price for your plan, and customers pay a 5% service fee at checkout. The more you sell, the more you keep. *(Body updated 2026-12-10; the title is the owner's and stays.)*
 - **Software should arrive finished.** Most restaurant software is a login and a manual. We build your site, load your menu and connect your kitchen before you touch anything. You get something that works on day one.
 
 **Founder section:** a name, a photo and four sentences, in `src/lib/founder.ts`. It renders nothing while any field is `[OWNER]`.
 
 ## /pricing: WunTab next to a delivery app
 
-The table sits under the $0 card; the receipt was already beside the card. No app is named on the page.
+The table sits under the plan cards and the receipt. No app is named on the page.
 
 **What the restaurant pays per order**
-- *WunTab:* "$0. No monthly charge, no setup fee, no commission." Source: SERVICE_FEE_CLAUSE in /terms (`src/lib/legal.ts`).
+- *WunTab:* "No commission on any order. Your plan is a set price: $99 or $199 a month." Source: the owner's pricing decision (2026-12-10) and SERVICE_FEE_CLAUSE in /terms (`src/lib/legal.ts`, draft update awaiting approval).
 - *Delivery apps:* "15–30% commission on each delivery order." Source: the largest app's US merchant pricing page, which lists 15%, 25% and 30% plans (merchants.doordash.com/en-us/products/pricing). The second-largest's plans run 20–30%.
 
 **What the customer pays**
@@ -354,6 +404,7 @@ All six follow the product template. They're linked from the footer and from the
   - "Live": `kds-board.tsx:134-141`.
   - "Recently completed": `:255`.
 - **Removed:** "Order printing" left this page; printing is Clover-only (REGISTER.md, Conflict 4).
+- **FAQ (2026-12-10):** **What do I need to run it?** Your own tablet or screen with a web browser, signed in to WunTab. We don't supply one. *(Was: "A tablet or screen with a web browser, signed in to WunTab." The owner's hardware answer on /pricing says we don't supply a tablet.)*
 
 ### /menu-management
 - **Headline:** Change the menu once. It changes everywhere.
@@ -400,7 +451,7 @@ All six follow the product template. They're linked from the footer and from the
 
 ## Demo link (on since 2026-10-19)
 - **See a live restaurant**, then a new-tab icon and **Demo restaurant** in small type, so nobody takes it for a customer's site. It opens https://demo.wuntab.com in a new tab.
-- Where: under the hero's name box (centred; under the $0 card until 2026-10-20), in the mobile menu above Get Started, under the final band's button, under the homepage products, and in /restaurant-websites' hero links. In the phone footer it's the last link in Company, as **Live demo restaurant ↗** (2026-10-20).
+- Where: under the hero's name box (centred; under the hero's price card until 2026-10-20), in the mobile menu above Get Started, under the final band's button, under the homepage products, and in /restaurant-websites' hero links. In the phone footer it's the last link in Company, as **Live demo restaurant ↗** (2026-10-20).
 - The owner said demo.wuntab.com is live and ready (2026-10-19), so it shows by default. Setting `NEXT_PUBLIC_SHOW_DEMO_LINK` to `false` in Vercel hides it everywhere. (It isn't set in Vercel today.)
 
 ## /how-it-works

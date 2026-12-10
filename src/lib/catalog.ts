@@ -96,7 +96,7 @@ export const products: Product[] = [
       {
         question: "What does the customer pay?",
         answer:
-          "Your menu prices, tax, any tip, and a 5% service fee shown at checkout before they pay. You pay nothing.",
+          "Your menu prices, tax, any tip, and a 5% service fee shown at checkout before they pay. You pay no commission on the order.",
       },
     ],
   },
@@ -648,7 +648,8 @@ export const products: Product[] = [
     faq: [
       {
         question: "What do I need to run it?",
-        answer: "A tablet or screen with a web browser, signed in to WunTab.",
+        /** "We don't supply one": the owner's hardware answer on /pricing (2026-12-10). */
+        answer: "Your own tablet or screen with a web browser, signed in to WunTab. We don't supply one.",
       },
     ],
   },
