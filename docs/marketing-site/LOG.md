@@ -45,9 +45,9 @@ Open items the owner asked to be recorded. Newest first. Strike one through when
 
 ---
 
-## 2026-12-10 · PR #72: Two plans, Standard $99 and Plus $199 (open)
+## 2026-12-10 · PR #72: Two plans, Standard $99 and Plus $199 (merged)
 
-**Status:** open, not merged. The owner merges with "merge 72". The second commit, "LEGAL DRAFT, needs owner approval", changes the service fee clause shared by /terms and /privacy, so it needs the owner's written OK before merge.
+**Merged by:** Claude, on the owner's instruction ("Approved, merge all of 72"). The owner approved in writing the new service fee clause in /terms and /privacy (commit `bd417c4`, "LEGAL DRAFT, needs owner approval") before the merge. Squash commit `0dafc73` on `main`, from branch `claude/wuntab-plans-49dbha`. It carries #71's commit too. CI was green on the merged head (`f353db1`): Vercel, and WebKit iPhone 104 of 104, with and without reduced motion.
 
 **Why:** the owner's pricing decision of 2026-12-10: WunTab is no longer free for the restaurant. Standard is $99 a month and Plus is $199 a month, with no setup fee and no commission. Customers still pay a 5% service fee at checkout.
 
@@ -61,13 +61,13 @@ Open items the owner asked to be recorded. Newest first. Strike one through when
 - **Honesty check:** $99, $199, 500, 2,000, 5%, 160 and two/three are allowed, citing the owner decision; "free for the restaurant", "$0" pricing and "no monthly" are now refused.
 - **Legal (separate commit, draft):** the service fee clause now states the two plan prices, month to month, and the 5% customer fee. Before and after are in the PR.
 
-**Checked:** lint, honesty, copy-lint, boundary-check, tsc and the full Chromium suite locally; WebKit iPhone in CI. No sideways scroll from 320 to 1280. Homepage 6,465px at 375 and 6,424px at 390. Screenshots in `evidence/plans/`.
+**Checked:** lint, honesty, copy-lint, boundary-check, tsc and the full Chromium suite locally (only the known local legal.spec:52 failure); WebKit iPhone 104 of 104 in CI. No sideways scroll from 320 to 1280. Homepage 6,465px at 375 and 6,424px at 390. Screenshots in `evidence/plans/`.
 
 ---
 
-## 2026-12-10 · PR #71: Pricing in three cards, three new pricing questions, and a phone-first call form (open)
+## 2026-12-10 · PR #71: Pricing in three cards, three new pricing questions, and a phone-first call form (open, superseded)
 
-**Status:** open, not merged. The owner merges with "merge 71". It changes `tests/marketing.spec.ts`, the test that keeps the pricing copy matched to the service fee clause in /terms, so it needs the owner's OK on that test.
+**Status:** open, not merged. Its commit shipped inside PR #72 (`0dafc73`), and #72 replaced its three fee cards with the two plan cards; the owner decides whether to close it. Before #72: The owner merges with "merge 71". It changes `tests/marketing.spec.ts`, the test that keeps the pricing copy matched to the service fee clause in /terms, so it needs the owner's OK on that test.
 
 **Why:** the owner's brief of 2026-12-10, from a review of other restaurant-software sites: make the price impossible to misread on a phone, say plainly that WunTab supplies no hardware, and make the call form ask for a phone first.
 
