@@ -268,22 +268,22 @@ their reasoning. Where they disagree with this section, this section wins.
 
 ## 0g. Pricing clarity and the call form, 2026-12-10 (overrides 0, 0b, 0e and 6 where they conflict)
 
-- **Fee cards (home "What it costs you" and /pricing):** three cards replace the one $0 card,
-  from `copy.pricing.cards`, drawn by `src/components/price-card.tsx`:
-  - "$0" / "WunTab is free for the restaurant."
-  - "No commission" / "Nothing taken from your sales."
-  - "5%", with the small label "Paid by your customer" under it / "Shown at checkout, before they pay."
-
-  The big text is the h2 size, tabular figures. Cards: white, 1px ink border, 20px radius, no
-  shadow. They stack full width on phones and sit in one row from md
-  (`repeat(3, minmax(min-content, 1fr))`, so "No commission" never spills at 768). These are
-  the only cards on the homepage; "the only card" above now means these three.
-- **Under the cards:** the short terms (`copy.pricing.points`), Get Started, and the receipt visual
-  showing where the 5% goes. The receipt sits outside the cards now (lg: terms left in 5 columns,
-  receipt right in 7). On the homepage the short terms show from lg only: on a phone the cards
-  already say it, and the page stays under its height ratchet at 375 (`tests/phone.spec.ts`).
-  /pricing always shows them.
-- **Never** "commission-free"; the card says "No commission".
+- **Plan cards (home "What it costs you" and /pricing), PR #72:** two cards, Standard
+  $99/month and Plus $199/month, from `copy.pricing.plans`, drawn by
+  `src/components/price-card.tsx` (`[data-plans]`, each `li[data-plan]`). The Plus list
+  starts with "Everything in Standard, plus:". Cards: white, 1px ink border, 20px radius,
+  no shadow, no "Most popular" label. Stacked on phones, Standard first; side by side from
+  md. No comparison table. They replace #71's three fee cards ($0 · No commission · 5%),
+  which never shipped. These are the only cards on the homepage.
+- **Under the cards:** one note line (`copy.pricing.note`, `p[data-plans-note]`): "Customers
+  pay a 5% service fee at checkout, shown before they pay. No setup fee. No commission.
+  Cancel anytime." Then Get Started, then the receipt showing where the 5% goes. On the
+  homepage the receipt shows from md only (`visualFromMd`), so the phone page stays under its
+  height ratchet at 375 (`tests/phone.spec.ts`); /pricing shows it at every width.
+- **Hero trust line:** "Plans from $99 a month · No commission · No setup fee". Three lines
+  below 340px, two from 340 to 519, one from 520 (`tests/trust-line.ts`). This overrides the
+  "$0" trust line and the $0 card in 0d and 0e.
+- **Never** "commission-free"; say "No commission".
 - **Step 2 of how it works:** "Orders go into your POS and print on your kitchen printer."
   Nothing may say or show that WunTab supplies a tablet or other hardware. Alt text says
   "screen", not "tablet". The kitchen display visual stays: it is a screen the restaurant owns.
