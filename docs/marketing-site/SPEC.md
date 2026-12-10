@@ -44,7 +44,7 @@ That lifecycle is what WunTab is. The homepage and `/how-it-works` must make it 
 
 These override anything else in this spec. Only these rules apply.
 
-1. **Pricing.** Diners pay a 5% service fee; restaurants pay $0. The copy matches `/terms`.
+1. **Pricing.** Owner decision, 2026-12-10: Standard $99 a month, Plus $199 a month; no setup fee, no commission, month to month; the customer pays a 5% service fee shown at checkout. The copy matches `/terms` (its service fee clause is being updated in the same PR, pending the owner's written approval). *(Was, 2026-09-05 to 2026-12-10: restaurants pay $0.)*
 2. **Payments.** Each restaurant has its own payment account and is the merchant of record. WunTab is never described as the processor.
 3. **No invented proof.** No invented testimonials, logos, customer counts or performance numbers. Real ones only, each approved by the owner.
 4. **SEO.** SEO copy never guarantees rankings or indexing, and never says Google can't read JavaScript.
@@ -339,7 +339,7 @@ Decided 2026-10-02 unless noted.
 | Name the delivery driver provider? | No. Always "third-party delivery". |
 | Name the payment processor? | No. Each restaurant has its own payment account and is the merchant of record; WunTab is never described as the processor. |
 | Name POS systems? | No. "Connects to your POS; if your POS isn't compatible, orders go to a kitchen printer." |
-| Pricing source of truth | Diners pay a 5% service fee; restaurants pay $0. Copy matches `/terms`. |
+| Pricing source of truth | The owner's decision of 2026-12-10: Standard $99 and Plus $199 a month, no setup fee, no commission; customers pay a 5% service fee at checkout. Allowed numbers are listed in COPY.md and enforced by `npm run honesty`. Copy matches `/terms`. |
 | Coming Soon labels | None. Every product in section 4 is marketed as available. |
 | The register | A build list, not a publishing gate. |
 | Get Started destination | "Book a call", until self-serve signup is proven end to end (decided earlier on 2026-10-02). |

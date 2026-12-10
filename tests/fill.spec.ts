@@ -98,13 +98,13 @@ test("founding restaurants: in the customer row's slot, three points and one Get
   expect(html).not.toContain(copy.faq.heading);
 });
 
-test("/pricing: WunTab next to a delivery app, under the fee cards, no app named, no sideways scroll", async ({ page }) => {
+test("/pricing: WunTab next to a delivery app, under the plan cards, no app named, no sideways scroll", async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/pricing");
     const ids = await page.locator("main > section").evaluateAll((els) => els.map((el) => el.id));
     expect(ids.indexOf("compare")).toBe(2);
-    // The receipt sits under the fee cards.
+    // The receipt sits under the plan cards.
     await expect(page.locator('main [data-visual="receipt"]')).toHaveCount(1);
     const table = page.locator("[data-compare]");
     await expect(table.locator("thead th")).toContainText([copy.pricing.compare.us, copy.pricing.compare.them]);

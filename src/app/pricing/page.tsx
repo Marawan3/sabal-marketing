@@ -13,21 +13,35 @@ import { faqSchema } from "@/lib/schema";
 export const dynamic = "error";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Pricing: plans from $99 a month",
   description:
-    "WunTab is free for the restaurant: no monthly charge, no setup fee, no commission. Customers pay a 5% service fee, shown at checkout before they pay.",
+    "Standard is $99 a month and Plus is $199 a month. No setup fee, no commission, no contract. Customers pay a 5% service fee, shown at checkout before they pay.",
   alternates: { canonical: "/pricing" },
 };
 
+/** A shared question from the homepage FAQ, by its exact text. */
+function shared(question: string) {
+  const item = copy.faq.items.find((i) => i.question === question);
+  if (!item) throw new Error(`No FAQ item "${question}"`);
+  return item;
+}
+
 /**
- * The full terms (word for word as SERVICE_FEE_CLAUSE in /terms) and the
- * longer answers live in the FAQ, with /pricing's own three questions (owner,
- * 2026-12-10: hardware, cash, cancelled or refunded orders) before the last one.
+ * The terms and the plan questions first (owner, 2026-12-10), then the shared
+ * answers about the 5%, the money and ownership, then /pricing's own questions
+ * (hardware, cash, cancelled or refunded orders), then the last one. The
+ * FAQPage JSON-LD is built from this same list, so it matches the page.
  */
+const [difference, texts, ...pricingOwn] = copy.pricing.faq;
 const pricingFaq = [
   { question: copy.pricing.termsQuestion, answer: copy.pricing.body },
-  ...copy.faq.items.filter((item) => /monthly fee|see the 5%|gets the money|What do I own/.test(item.question)),
-  ...copy.pricing.faq,
+  shared("Is there a monthly fee or a contract?"),
+  difference,
+  texts,
+  shared("Do my customers see the 5%?"),
+  shared("Who gets the money?"),
+  shared("What do I own?"),
+  ...pricingOwn,
   { question: copy.pricing.moreQuestion, answer: copy.pricing.more },
 ];
 
@@ -42,7 +56,7 @@ export default function PricingPage() {
       </section>
       <Section>
         <PriceCard
-          lines={copy.pricing.points}
+          nameAs="h2"
           pricingLink={false}
           visual={
             <Ground>
@@ -51,7 +65,7 @@ export default function PricingPage() {
           }
         />
       </Section>
-      {/* Under the fee cards: WunTab next to a delivery app, every cell sourced in COPY.md. */}
+      {/* Under the plan cards: WunTab next to a delivery app, every cell sourced in COPY.md. */}
       <Section id="compare">
         <SectionHead heading={copy.pricing.compare.heading} />
         <div className="mt-8 lg:mt-12">

@@ -26,7 +26,7 @@ const HOMEPAGE_BEFORE_BRAND_PASS = 6_496;
 
 /**
  * The closed footer at 375: the owner's target, 520px (2026-10-20), once the
- * $0 line, Get Started and the demo link left the top of it. (The first
+ * price line, Get Started and the demo link left the top of it. (The first
  * target, 450px, couldn't hold those too: 766px before, 655px with them.)
  */
 const FOOTER_CLOSED_MAX = 520;
@@ -406,7 +406,7 @@ test("See a live restaurant: on by default, in every place, to demo.wuntab.com i
 
   await page.setViewportSize(phone);
   await page.goto("/");
-  // Under the hero signup: centred, below the name box (the $0 card that sat between them went on 2026-10-20).
+  // Under the hero signup: centred, below the name box (the price card that sat between them went on 2026-10-20).
   const hero = page.locator("#top [data-demo-link]");
   await check(hero, "hero");
   const form = (await page.locator("#top form").boundingBox())!;

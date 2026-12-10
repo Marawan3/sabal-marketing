@@ -17,7 +17,7 @@ export const beliefs: Belief[] = [
   {
     title: "A restaurant shouldn't pay to sell its own food.",
     body: [
-      "We charge the restaurant nothing. Customers pay a small fee at checkout, so we only earn when you sell. If you don't grow, neither do we.",
+      "We take no commission on your orders. You pay a set monthly price for your plan, and customers pay a 5% service fee at checkout. The more you sell, the more you keep.",
     ],
   },
   {

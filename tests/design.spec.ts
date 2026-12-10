@@ -582,10 +582,10 @@ test("shape: panels 20px, buttons and inputs 12px, list rows square; the three f
         const circle = parseFloat(cs.borderTopLeftRadius) >= el.getBoundingClientRect().width / 2;
         return all && parseFloat(cs.borderTopLeftRadius) > 0 && !circle;
       })
-      .map((el) => `${el.closest("section")?.id}${el.hasAttribute("data-fee-card") ? " fee card" : ""}`),
+      .map((el) => `${el.closest("section")?.id}${el.hasAttribute("data-plan") ? " plan card" : ""}`),
   );
-  // The three fee cards ($0, No commission, 5%), owner 2026-12-10. The hero's small $0 card went on 2026-10-20.
-  expect(cards).toEqual(["pricing fee card", "pricing fee card", "pricing fee card"]);
+  // The two plan cards, Standard and Plus (owner, 2026-12-10). The hero's small price card went on 2026-10-20.
+  expect(cards).toEqual(["pricing plan card", "pricing plan card"]);
 });
 
 test("bands: the kitchen display on navy, the final call to action on saffron", async ({ page }) => {

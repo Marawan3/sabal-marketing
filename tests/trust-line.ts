@@ -2,8 +2,8 @@ import { expect, type Locator, type Page } from "@playwright/test";
 
 /**
  * The hero's trust line at every width from 320 to 1280 (owner, 2026-10-20): each fact whole on one line, and a
- * separator never starts or ends a line. One line from 520px (the whole line is 452px); below, "$0 for the
- * restaurant" alone, then "Customers pay 5% at checkout · No lock-in"; below 340px, a fact a line. Run by the
+ * separator never starts or ends a line. One line from 520px; below, "Plans from $99 a month" alone, then
+ * "No commission · No setup fee"; below 340px, a fact a line. Run by the
  * trust-line test (upgrade.spec.ts) and by phone.spec.ts, so WebKit on an iPhone profile checks it too.
  */
 export async function expectTrustLineBreaks(page: Page, trust: Locator) {
@@ -28,7 +28,7 @@ export async function expectTrustLineBreaks(page: Page, trust: Locator) {
     expect(layout.overflow, `overflow at ${width}`).toBe(false);
     expect(layout.lines, `lines at ${width}`).toBe(width < 340 ? 3 : width < 520 ? 2 : 1);
     if (width >= 340 && width < 520) {
-      // "$0 for the restaurant" alone, its separator hidden; the other two together.
+      // "Plans from $99 a month" alone, its separator hidden; the other two together.
       expect(layout.seps.map((s) => s.shown), `${width}`).toEqual([false, true]);
       expect(layout.facts[1].top).toBe(layout.facts[2].top);
     }

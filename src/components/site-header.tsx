@@ -100,7 +100,7 @@ function MobileAccordion({ label, children }: { label: string; children: React.R
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-paper">
-      <div className="relative mx-auto flex h-[68px] max-w-[1120px] items-center justify-between gap-3 px-4 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6 lg:px-12">
+      <div className="relative mx-auto flex h-[68px] max-w-[1120px] items-center justify-between gap-3 px-4 max-[340px]:px-3 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6 lg:px-12">
         <SmartLink href="/" className="flex min-h-11 shrink-0 items-center justify-self-start rounded-[8px]" aria-label="WunTab home">
           <Logo size={28} />
         </SmartLink>

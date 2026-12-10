@@ -45,6 +45,26 @@ Open items the owner asked to be recorded. Newest first. Strike one through when
 
 ---
 
+## 2026-12-10 · PR #72: Two plans, Standard $99 and Plus $199 (open)
+
+**Status:** open, not merged. The owner merges with "merge 72". The second commit, "LEGAL DRAFT, needs owner approval", changes the service fee clause shared by /terms and /privacy, so it needs the owner's written OK before merge.
+
+**Why:** the owner's pricing decision of 2026-12-10: WunTab is no longer free for the restaurant. Standard is $99 a month and Plus is $199 a month, with no setup fee and no commission. Customers still pay a 5% service fee at checkout.
+
+**What changed:**
+- **Two plan cards** on the homepage ("What it costs you") and /pricing, in place of #71's three fee cards (#71's cards never shipped; this branch is built on #71's commit and replaces them). Standard lists everything both plans include and 500 marketing texts a month. Plus starts with "Everything in Standard, plus:" and lists your own app in the App Store and Google Play, push notifications, and 2,000 texts. One note line under both: "Customers pay a 5% service fee at checkout, shown before they pay. No setup fee. No commission. Cancel anytime." Stacked, Standard first, below 768px; side by side from 768px. The homepage shows the receipt from 768px only, to keep the page under the phone height cap; /pricing keeps it at every width.
+- **Hero trust line:** "Plans from $99 a month · No commission · No setup fee".
+- **Calculator footnote:** "Third-party apps charge 15–30% commission; WunTab charges no commission."
+- **/pricing FAQ:** the owner's exact answers to the terms, monthly fee, Standard vs Plus and text-counting questions, in the page's FAQ data too.
+- **/pricing metadata:** "Pricing: plans from $99 a month", new description. No $0 anywhere in titles, descriptions or share cards.
+- **Every "free for the restaurant" claim replaced**, including the compare row, the beliefs page body and the catalog line. The full list is in the PR.
+- **Honesty check:** $99, $199, 500, 2,000, 5%, 160 and two/three are allowed, citing the owner decision; "free for the restaurant", "$0" pricing and "no monthly" are now refused.
+- **Legal (separate commit, draft):** the service fee clause now states the two plan prices, month to month, and the 5% customer fee. Before and after are in the PR.
+
+**Checked:** lint, honesty, copy-lint, boundary-check, tsc and the full Chromium suite locally; WebKit iPhone in CI. No sideways scroll from 320 to 1280. Homepage 6,465px at 375 and 6,424px at 390. Screenshots in `evidence/plans/`.
+
+---
+
 ## 2026-12-10 · PR #71: Pricing in three cards, three new pricing questions, and a phone-first call form (open)
 
 **Status:** open, not merged. The owner merges with "merge 71". It changes `tests/marketing.spec.ts`, the test that keeps the pricing copy matched to the service fee clause in /terms, so it needs the owner's OK on that test.

@@ -14,7 +14,7 @@ import { expectTrustLineBreaks } from "./trust-line";
 
 /**
  * The competitive upgrade (owner, 2026-10-13): two greys and a warm band, the
- * hero's trust line (the $0 card went on 2026-10-20), the savings calculator, the product-page
+ * hero's trust line (the price card under the name field went on 2026-10-20), the savings calculator, the product-page
  * template, the new pages, the navigation, the proof slots and the final band.
  */
 
@@ -49,20 +49,20 @@ test("two greys: ink and ink-muted, one warm neutral, and no framework greys lef
   }
 });
 
-test("hero: the trust line above the headline carries the $0 and the 5%; no card under the name field", async ({ page }) => {
+test("hero: the trust line above the headline carries the plan price, no commission and no setup fee; no card under the name field", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator("#top");
   const trust = hero.getByText(copy.hero.trust);
   await expect(trust).toBeVisible();
-  // The owner's line (2026-10-20): the 5% stays in the hero, so its pricing matches /terms.
-  expect(copy.hero.trust).toBe("$0 for the restaurant · Customers pay 5% at checkout · No lock-in");
+  // The owner's line (2026-12-10): the lowest plan price, and what the restaurant never pays.
+  expect(copy.hero.trust).toBe("Plans from $99 a month · No commission · No setup fee");
   expect(SERVICE_FEE_CLAUSE).toContain("the customer pays a service fee of 5% of the order");
   const facts = trust.locator("[data-fact]");
-  expect(await facts.allTextContents()).toEqual(["$0 for the restaurant", "Customers pay 5% at checkout", "No lock-in"]);
+  expect(await facts.allTextContents()).toEqual(["Plans from $99 a month", "No commission", "No setup fee"]);
   // A navy dot, then the text: saffron fills only buttons, the hero panel and the final band.
   const dot = await trust.locator("span[aria-hidden]").evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(dot).toBe("rgb(19, 33, 60)");
-  // The $0 card under the name field is gone (2026-10-20); "Your customers, your data" moved to the founding section.
+  // The price card under the name field is gone (2026-10-20); "Your customers, your data" moved to the founding section.
   await expect(hero.getByText("$0/month for the restaurant.")).toHaveCount(0);
   await expect(hero).not.toContainText("Your customers, your data");
   await expect(page.locator("#founding li")).toHaveText([...copy.founding.points]);
@@ -81,7 +81,7 @@ test("hero: the trust line above the headline carries the $0 and the 5%; no card
     expect(h1Lines, `h1 at ${width}`).toBeLessThanOrEqual(4);
   }
   // The full pricing section stays lower down.
-  await expect(page.locator("#pricing")).toContainText(copy.pricing.stat);
+  await expect(page.locator("#pricing")).toContainText(copy.pricing.plans[0].price);
 });
 
 test("calculator: between products and how it works; the owner's example on load, then the visitor's numbers, the 15–30% range", async ({ page }) => {
@@ -126,7 +126,7 @@ test("calculator: between products and how it works; the owner's example on load
     await value.fill("$28.50");
     await expect(calc.locator("[data-result]")).toHaveText("Between $22,230 and $44,460");
     await expect(calc).toContainText(copy.savings.assumption);
-    expect(copy.savings.assumption).toBe("Third-party apps charge 15–30% commission; we charge the restaurant $0.");
+    expect(copy.savings.assumption).toBe("Third-party apps charge 15–30% commission; WunTab charges no commission.");
     const box = (await calc.boundingBox())!;
     expect(box.x + box.width, `fits at ${width}`).toBeLessThanOrEqual(width);
   }

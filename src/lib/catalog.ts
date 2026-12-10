@@ -96,7 +96,7 @@ export const products: Product[] = [
       {
         question: "What does the customer pay?",
         answer:
-          "Your menu prices, tax, any tip, and a 5% service fee shown at checkout before they pay. You pay nothing.",
+          "Your menu prices, tax, any tip, and a 5% service fee shown at checkout before they pay. You pay no commission on the order.",
       },
     ],
   },
