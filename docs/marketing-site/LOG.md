@@ -65,9 +65,9 @@ Open items the owner asked to be recorded. Newest first. Strike one through when
 
 ---
 
-## 2026-12-10 · PR #71: Pricing in three cards, three new pricing questions, and a phone-first call form (open, superseded)
+## 2026-12-10 · PR #71: Pricing in three cards, three new pricing questions, and a phone-first call form (closed, shipped inside #72)
 
-**Status:** open, not merged. Its commit shipped inside PR #72 (`0dafc73`), and #72 replaced its three fee cards with the two plan cards; the owner decides whether to close it. Before #72: The owner merges with "merge 71". It changes `tests/marketing.spec.ts`, the test that keeps the pricing copy matched to the service fee clause in /terms, so it needs the owner's OK on that test.
+**Status:** closed by the owner on 2026-12-10 without merging. Its commit shipped inside PR #72 (`0dafc73`), and #72 replaced its three fee cards with the two plan cards. Before #72: The owner merges with "merge 71". It changes `tests/marketing.spec.ts`, the test that keeps the pricing copy matched to the service fee clause in /terms, so it needs the owner's OK on that test.
 
 **Why:** the owner's brief of 2026-12-10, from a review of other restaurant-software sites: make the price impossible to misread on a phone, say plainly that WunTab supplies no hardware, and make the call form ask for a phone first.
 
