@@ -47,6 +47,8 @@ The two lines that left the tabs are in the FAQ: "Search engines can read every 
 
 **Every order on one screen in your kitchen.** Orders show up in the order they came in, and your team moves each one from new to ready. · *Visual: the kitchen board.*
 
+**Screen readers hear (2026-12-10):** "An animation of the kitchen display on a screen: …" (was "on a tablet", since we don't supply one).
+
 ## c. Everything you need to sell direct.
 
 From 768px: four rows, each the product's name (the link) and its page's headline, with the product's visual. The "More about …" links went on 2026-10-13 to make room for the calculator; the name is the link now.
@@ -73,21 +75,39 @@ Source for 15–30% (kept here, never named on the site): the largest delivery a
 ## d. How it works
 
 1. **We build your site.** Your website and menu, built and loaded by us.
-2. **We connect your kitchen.** Orders go into your POS, or to a kitchen printer.
+2. **We connect your kitchen.** Orders go into your POS and print on your kitchen printer. *(2026-12-10, owner, on every page that shows the steps: no copy may imply WunTab supplies a tablet or other hardware. Was: "Orders go into your POS, or to a kitchen printer.")*
 3. **You say yes.** You look it over, then customers start ordering.
 
 Link: See how it works
 
 ## e. What it costs you
 
-**$0** · WunTab is free for the restaurant.
+**Three fee cards (owner, 2026-12-10), the only cards on the homepage.** Stacked full width on phones, one row from 768px:
+
+1. **$0** · WunTab is free for the restaurant.
+2. **No commission** · Nothing taken from your sales.
+3. **5%**, with the small label *Paid by your customer* under it · Shown at checkout, before they pay.
+
+Under the cards:
 
 - No monthly charge, no setup fee, no commission.
 - Customers pay a 5% service fee, shown at checkout before they pay.
 
-Get Started · See pricing. *Visual beside the $0: the receipt for the hero's order (subtotal $12.00, Service fee (5%) $0.60, tax $0.78, tip $2.40, total $15.78).*
+On the homepage these two lines show from 1024px only: on phones the three cards already say the same, and the page has to stay under its height cap at 375. /pricing always shows them.
 
-`/pricing`: the same card and receipt. The full clause, word for word, is the first question in its FAQ (**What exactly are the terms?**), and the old closing line is **What about delivery, catering, or several locations?** → "Questions about delivery, catering, or several locations? Talk to us and we will walk through it."
+Get Started · See pricing. *Visual under the cards (beside the two lines from 1024px): the receipt for the hero's order (subtotal $12.00, Service fee (5%) $0.60, tax $0.78, tip $2.40, total $15.78).*
+
+*Was (until 2026-12-10):* one card with **$0** · WunTab is free for the restaurant, the two lines, and the receipt inside it. We never write "commission-free".
+
+`/pricing`: the same three cards, the two lines and the receipt, with Get Started only (no "See pricing" on the pricing page). The full clause, word for word, is the first question in its FAQ (**What exactly are the terms?**), and the old closing line is **What about delivery, catering, or several locations?** → "Questions about delivery, catering, or several locations? Talk to us and we will walk through it."
+
+**/pricing FAQ, three questions added 2026-12-10 (owner's words, word for word; also in the page's FAQ schema):**
+
+- **Do I need to buy hardware?** No. We don't supply a tablet, and you don't need to buy one. WunTab connects to your POS, and your online orders print on your kitchen printer like any other order.
+- **Can customers pay in cash?** Not today. Orders on your website are paid online at checkout.
+- **What if an order is cancelled or refunded?** If an order is cancelled, the customer isn't charged. If you refund an order in full, the customer gets everything back, including the 5%.
+
+Nothing about card processing rates.
 
 ## f. What we believe
 
@@ -228,9 +248,10 @@ Removed from the catalog with this change: the "Catering Businesses" solution (i
 ## /contact (new, 2026-10-13)
 
 - **Send us a message.** Tell us about your restaurant. We reply within one business day. · hello@wuntab.com · Rather talk? Book a 20-minute call. (That last link shows only while Get Started goes somewhere other than this form; since 2026-10-19 it comes here, so it is hidden.)
-- Form: Your name, Restaurant, Phone (optional), Email, Message · **Send message**
+- Form: Your name, Restaurant, Phone (optional), Email, Message · **Send message**. Name, restaurant, email and message are required.
 - **Phone box (2026-11-19):** digits only, 10 at most, shown as (305) 555-0123 while you type. A pasted "+1 (305) 555-0123" becomes the same 10 digits. Left with part of a number (moving on to another box, or pressing Send), a line under the box says **Enter all 10 digits**, and the message isn't sent until the number is whole or the box is empty. The email to hello@ shows the phone as (305) 555-0123.
-- **As a call request** (/contact?intent=call, where every Get Started goes, 2026-10-19): **Book a 20-minute call.** Tell us how to reach you. We'll set up a time and show WunTab on your own menu. · The Restaurant field holds the name typed in the hero, if any · Message starts as "I'd like a 20-minute call. Best time to reach me: " and stays editable · the phone field reads **Phone (for the call)** and stays optional. The email to hello@ is headed "Call request: name, restaurant" (otherwise "Website message: name, restaurant") and starts with an "Intent:" line.
+- **As a call request** (/contact?intent=call, where every Get Started goes, 2026-10-19): **Book a 20-minute call.** Tell us how to reach you. We'll set up a time and show WunTab on your own menu. · The Restaurant field holds the name typed in the hero, if any · Message starts as "I'd like a 20-minute call. Best time to reach me: " and stays editable · the phone field reads **Phone (for the call)**. The email to hello@ is headed "Call request: name, restaurant" (otherwise "Website message: name, restaurant") and starts with an "Intent:" line.
+- **The call form, phone-first (owner, 2026-12-10):** fields in this order: Your name, **Phone (for the call)**, Restaurant, **Email (optional)**, **Message (optional)** (it keeps its prefilled line). Name, phone and restaurant are required. The phone box works as above; left empty, the browser's own "fill in this field" stops the send. The server refuses a call request without a phone, and any phone that isn't 10 US digits. With no email, the email to hello@ says "Email: (not given)" and has no reply-to. Plain /contact is unchanged: email required, phone optional. The rules for both forms live in `src/lib/contact.ts` (`contactForms`).
 - Sent: Thanks. Your message is on its way. We reply within one business day.
 - If sending fails: We couldn't send your message. Please email us instead: hello@wuntab.com
 
@@ -354,6 +375,7 @@ All six follow the product template. They're linked from the footer and from the
   - "Live": `kds-board.tsx:134-141`.
   - "Recently completed": `:255`.
 - **Removed:** "Order printing" left this page; printing is Clover-only (REGISTER.md, Conflict 4).
+- **FAQ (2026-12-10):** **What do I need to run it?** Your own tablet or screen with a web browser, signed in to WunTab. We don't supply one. *(Was: "A tablet or screen with a web browser, signed in to WunTab." The owner's hardware answer on /pricing says we don't supply a tablet.)*
 
 ### /menu-management
 - **Headline:** Change the menu once. It changes everywhere.

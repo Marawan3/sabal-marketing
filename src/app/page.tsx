@@ -260,12 +260,17 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* f. Pricing: the only card on the page. */}
+      {/*
+        f. Pricing: the three fee cards, the only cards on the page, then the button and the receipt.
+        The short terms show from lg only, beside the receipt: on a phone the cards say the same
+        (2026-12-10), and the page stays under its height at 375 (tests/phone.spec.ts).
+      */}
       <Section id="pricing">
         <SectionHead heading={copy.pricing.heading} />
         <div className="mt-8 lg:mt-12">
           <PriceCard
             lines={copy.pricing.points}
+            linesFromLg
             visual={
               <Ground>
                 <Receipt />

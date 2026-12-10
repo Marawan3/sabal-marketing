@@ -78,19 +78,33 @@ test("pricing copy matches the service fee clause in /terms", async ({ request }
   expect(SERVICE_FEE_CLAUSE).toContain(copy.pricing.body);
   const pricing = await (await request.get("/pricing")).text();
   expect(pricing).toContain(copy.pricing.body);
-  // The homepage card is the short form. Each of its points restates the clause.
+  // The fee cards and the points under them (homepage and /pricing) are the short form.
+  // Each restates the clause. On the homepage the points show from lg only.
   const clause = SERVICE_FEE_CLAUSE.toLowerCase();
   expect(clause).toContain("free to the restaurant");
   expect(clause).toContain("no monthly charge, no setup fee, and no per-order commission charged to the restaurant");
   expect(clause).toContain("the customer pays a service fee of 5% of the order");
   expect(clause).toContain("shown to the customer at checkout before payment is taken");
+  expect(copy.pricing.cards).toEqual([
+    { stat: "$0", line: "WunTab is free for the restaurant." },
+    { stat: "No commission", line: "Nothing taken from your sales." },
+    { label: "Paid by your customer", stat: "5%", line: "Shown at checkout, before they pay." },
+  ]);
   expect(copy.pricing.points).toEqual([
     "No monthly charge, no setup fee, no commission.",
     "Customers pay a 5% service fee, shown at checkout before they pay.",
   ]);
   const home = await (await request.get("/")).text();
-  expect(home).toContain(copy.pricing.line);
-  for (const point of copy.pricing.points) expect(home).toContain(point);
+  for (const card of copy.pricing.cards) {
+    for (const text of Object.values(card)) {
+      expect(home).toContain(text);
+      expect(pricing).toContain(text);
+    }
+  }
+  for (const point of copy.pricing.points) {
+    expect(home).toContain(point);
+    expect(pricing).toContain(point);
+  }
 });
 
 test("no Coming Soon labels anywhere", async ({ request }) => {

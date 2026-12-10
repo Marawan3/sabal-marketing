@@ -51,7 +51,7 @@ export const copy = {
     storefront:
       "An animation: the demo restaurant's own website, with a photo of its pizza oven and its featured dishes with photos and prices, then a tap on Order online that opens the menu.",
     kitchen:
-      "An animation of the kitchen display on a tablet: tickets in New, Preparing and Ready with running timers, and one order moving from New to Preparing.",
+      "An animation of the kitchen display on a screen: tickets in New, Preparing and Ready with running timers, and one order moving from New to Preparing.",
     dashboard:
       "The demo restaurant's dashboard: net sales for the last 30 days with the daily sales line, orders and average order.",
     search:
@@ -141,7 +141,7 @@ export const copy = {
     heading: "How it works",
     items: [
       { title: "We build your site", line: "Your website and menu, built and loaded by us." },
-      { title: "We connect your kitchen", line: "Orders go into your POS, or to a kitchen printer." },
+      { title: "We connect your kitchen", line: "Orders go into your POS and print on your kitchen printer." },
       { title: "You say yes", line: "You look it over, then customers start ordering." },
     ],
   },
@@ -173,8 +173,17 @@ export const copy = {
     heading: "What it costs you",
     stat: "$0",
     line: "WunTab is free for the restaurant.",
-    /** Same terms as SERVICE_FEE_CLAUSE in src/lib/legal.ts. */
-    /** The homepage card: the same terms as the clause, shortened. */
+    /**
+     * The three fee cards on the homepage and /pricing (owner, 2026-12-10),
+     * in this order. The same terms as SERVICE_FEE_CLAUSE in src/lib/legal.ts:
+     * no per-order commission, and the customer's 5% shown before they pay.
+     */
+    cards: [
+      { stat: "$0", line: "WunTab is free for the restaurant." },
+      { stat: "No commission", line: "Nothing taken from your sales." },
+      { label: "Paid by your customer", stat: "5%", line: "Shown at checkout, before they pay." },
+    ],
+    /** /pricing, under the fee cards: the same terms as SERVICE_FEE_CLAUSE in src/lib/legal.ts, shortened. */
     points: [
       "No monthly charge, no setup fee, no commission.",
       "Customers pay a 5% service fee, shown at checkout before they pay.",
@@ -225,6 +234,23 @@ export const copy = {
     /** /pricing asks these; the answers are `body` and `more`. */
     termsQuestion: "What exactly are the terms?",
     moreQuestion: "What about delivery, catering, or several locations?",
+    /** /pricing's own questions, word for word from the owner (2026-12-10). */
+    faq: [
+      {
+        question: "Do I need to buy hardware?",
+        answer:
+          "No. We don't supply a tablet, and you don't need to buy one. WunTab connects to your POS, and your online orders print on your kitchen printer like any other order.",
+      },
+      {
+        question: "Can customers pay in cash?",
+        answer: "Not today. Orders on your website are paid online at checkout.",
+      },
+      {
+        question: "What if an order is cancelled or refunded?",
+        answer:
+          "If an order is cancelled, the customer isn't charged. If you refund an order in full, the customer gets everything back, including the 5%.",
+      },
+    ],
   },
   faq: {
     heading: "Questions owners ask",
@@ -300,7 +326,7 @@ export const copy = {
     headline: "Send us a message.",
     line: "Tell us about your restaurant. We reply within one business day.",
     fields: { name: "Your name", restaurant: "Restaurant", phone: "Phone", email: "Email", message: "Message" },
-    /** Under the phone box when it holds part of a number (owner, 2026-11-18). The phone stays optional. */
+    /** Under the phone box when it holds part of a number (owner, 2026-11-18). */
     phoneIncomplete: "Enter all 10 digits",
     send: "Send message",
     sending: "Sending",
@@ -308,7 +334,11 @@ export const copy = {
     failed: "We couldn't send your message. Please email us instead:",
     /** Only while Get Started goes somewhere else (a scheduling link). */
     call: "Rather talk? Book a 20-minute call.",
-    /** /contact?intent=call: the page as a call request. The message stays editable; the phone stays optional. */
+    /**
+     * /contact?intent=call: the page as a call request. Phone-first (owner,
+     * 2026-12-10): the phone is required and comes after the name; the email
+     * and the message are optional, and the message keeps this line.
+     */
     callIntent: {
       headline: "Book a 20-minute call.",
       line: "Tell us how to reach you. We'll set up a time and show WunTab on your own menu.",

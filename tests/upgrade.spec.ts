@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { builtProducts, bySlug, productHref, secondaryProducts, solutionHref, solutions } from "../src/lib/catalog";
 import { copy } from "../src/lib/copy";
-import { contactEmailText, contactSubject, readContact, readIntent } from "../src/lib/contact";
+import { contactEmailText, contactFields, contactForms, contactSubject, readContact, readIntent } from "../src/lib/contact";
 import { allRoutes, companyLinks, demoHref, demoIsContactForm, legalNav } from "../src/lib/site";
 import { OWNER, publishedFounder } from "../src/lib/founder";
 import { customerStories, storiesFor } from "../src/lib/stories";
@@ -329,26 +329,92 @@ test.describe("contact", () => {
       await expect(page.locator("main")).toContainText(c.callIntent.line);
       await expect(page.getByLabel(c.fields.restaurant)).toHaveValue("Palm & Stone");
       await expect(page.getByLabel(c.fields.message)).toHaveValue(c.callIntent.message);
-      await expect(page.getByLabel(c.callIntent.phone, { exact: true })).not.toHaveAttribute("required");
+      // Phone-first (owner, 2026-12-10): the phone is required, the email is not.
+      await expect(page.getByLabel(c.callIntent.phone, { exact: true })).toHaveAttribute("required", "");
+      await expect(page.getByLabel(`${c.fields.email} (optional)`, { exact: true })).not.toHaveAttribute("required");
       // The message stays editable.
       await page.getByLabel(c.fields.message).fill(`${c.callIntent.message}weekday mornings`);
       await page.getByLabel(c.fields.name).fill("Test Owner");
-      await page.getByLabel(c.fields.email).fill("owner@example.com");
+      await page.getByLabel(c.callIntent.phone, { exact: true }).fill("3055550123");
       const posted = page.waitForRequest("**/api/contact");
       await page.getByRole("button", { name: c.send }).click();
-      expect((await posted).postDataJSON()).toMatchObject({ intent: "call", restaurant: "Palm & Stone" });
+      expect((await posted).postDataJSON()).toMatchObject({ intent: "call", restaurant: "Palm & Stone", phone: "(305) 555-0123", email: "" });
       await expect(page.locator("[data-sent]")).toHaveText(c.sent);
       expect(received).toHaveLength(1);
-      expect(received[0]).toMatchObject({ to: ["hello@wuntab.com"], reply_to: "owner@example.com", subject: "Call request: Test Owner, Palm & Stone" });
+      expect(received[0]).toMatchObject({ to: ["hello@wuntab.com"], subject: "Call request: Test Owner, Palm & Stone" });
+      // No email given, so nothing to reply to by email.
+      expect(received[0]).not.toHaveProperty("reply_to");
       expect(received[0].text).toContain("Intent: call");
+      expect(received[0].text).toContain("\nPhone: (305) 555-0123\n");
+      expect(received[0].text).toContain("\nEmail: (not given)\n");
       expect(received[0].text).toContain("Restaurant: Palm & Stone");
       expect(received[0].text).toContain(`${c.callIntent.message}weekday mornings`);
     });
   }
 
+  test("a call request needs a name, a restaurant and 10 US digits; email and message may be empty (owner, 2026-12-10)", async ({ request }) => {
+    received.length = 0;
+    const call = { intent: "call", name: "A", restaurant: "B", phone: "+1 (305) 555-0123", email: "", message: "" };
+    for (const [data, field] of [
+      [{ ...call, phone: "" }, "phone"],
+      [{ ...call, phone: "30555501" }, "phone"],
+      [{ ...call, phone: "+44 20 7946 0958" }, "phone"],
+      [{ ...call, phone: "305555012x" }, "phone"],
+      [{ ...call, name: "" }, "name"],
+      [{ ...call, restaurant: "" }, "restaurant"],
+      [{ ...call, email: "not-an-email" }, "email"],
+    ] as const) {
+      const res = await request.post("/api/contact", { data });
+      expect(res.status(), JSON.stringify(data)).toBe(400);
+      expect(await res.json(), JSON.stringify(data)).toEqual({ error: "field", field });
+    }
+    expect(received).toHaveLength(0);
+    expect((await request.post("/api/contact", { data: call })).status()).toBe(200);
+    expect(received).toHaveLength(1);
+    expect(received[0]).toMatchObject({ subject: "Call request: A, B" });
+    expect(received[0]).not.toHaveProperty("reply_to");
+    expect(received[0].text).toContain("\nPhone: (305) 555-0123\nEmail: (not given)\n");
+    // With an email, the reply goes to it.
+    received.length = 0;
+    expect((await request.post("/api/contact", { data: { ...call, email: "a@b.co" } })).status()).toBe(200);
+    expect(received[0]).toMatchObject({ reply_to: "a@b.co" });
+  });
+
+  test("a plain message still needs the email and the message; the phone may be empty", async ({ request }) => {
+    received.length = 0;
+    const msg = { name: "A", restaurant: "B", phone: "", email: "a@b.co", message: "Hi" };
+    for (const [data, field] of [
+      [{ ...msg, email: "" }, "email"],
+      [{ ...msg, message: "" }, "message"],
+      [{ ...msg, intent: "message", email: "" }, "email"],
+    ] as const) {
+      const res = await request.post("/api/contact", { data });
+      expect(res.status(), JSON.stringify(data)).toBe(400);
+      expect(await res.json(), JSON.stringify(data)).toEqual({ error: "field", field });
+    }
+    expect(received).toHaveLength(0);
+    expect((await request.post("/api/contact", { data: msg })).status()).toBe(200);
+    expect(received).toHaveLength(1);
+    expect(received[0].text).toContain("\nPhone: (not given)\n");
+  });
+
+  test("the form and the handler read the same rules for each kind of request", () => {
+    const call = { intent: "call", name: "A", restaurant: "B", phone: "3055550123" };
+    expect(readContact(call)).toEqual({ ok: true, intent: "call", message: { name: "A", phone: "(305) 555-0123", restaurant: "B", email: "", message: "" } });
+    // The phone comes right after the name, so it is the first thing a call request asks for after it.
+    expect(readContact({ intent: "call", name: "A" })).toEqual({ ok: false, field: "phone" });
+    expect(readContact({ ...call, phone: "305555012" })).toEqual({ ok: false, field: "phone" });
+    expect(readContact({ ...call, restaurant: " " })).toEqual({ ok: false, field: "restaurant" });
+    expect(readContact({ ...call, intent: "message" })).toEqual({ ok: false, field: "email" });
+    expect(contactForms.call).toEqual({ order: ["name", "phone", "restaurant", "email", "message"], required: ["name", "phone", "restaurant"] });
+    expect(contactForms.message).toEqual({ order: ["name", "restaurant", "phone", "email", "message"], required: ["name", "restaurant", "email", "message"] });
+    for (const intent of ["call", "message"] as const) expect([...contactForms[intent].order].sort()).toEqual([...contactFields].sort());
+  });
+
   test("an intent other than call or message is a message", async ({ request }) => {
     received.length = 0;
-    const ok = { name: "A", restaurant: "B", phone: "", email: "a@b.co", message: "Hi" };
+    // A call request needs the phone (owner, 2026-12-10), so this one carries one.
+    const ok = { name: "A", restaurant: "B", phone: "3055550123", email: "a@b.co", message: "Hi" };
     expect((await request.post("/api/contact", { data: { ...ok, intent: "bogus" } })).status()).toBe(200);
     expect((await request.post("/api/contact", { data: { ...ok, intent: "call" } })).status()).toBe(200);
     expect((await request.post("/api/contact", { data: ok })).status()).toBe(200);

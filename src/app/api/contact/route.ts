@@ -3,9 +3,11 @@ import { site } from "@/lib/site";
 
 /**
  * The /contact form's handler: it checks the message and emails it to
- * hello@wuntab.com, with the sender as reply-to. A call request (Get Started,
- * intent "call") gets the subject "Call request: ..."; anything else is a
- * "Website message: ...".
+ * hello@wuntab.com, with the sender as reply-to when they gave an email. A
+ * call request (Get Started, intent "call") gets the subject "Call request:
+ * ..." and must carry a 10-digit US phone; anything else is a "Website
+ * message: ..." and must carry an email. The rules for each are in
+ * src/lib/contact.ts (contactForms).
  *
  * Sending goes through an email API (Resend's, called with fetch, no
  * library) with a key of its own: CONTACT_EMAIL_API_KEY, set in Vercel for
@@ -52,7 +54,8 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       from: FROM,
       to: [site.contactEmail],
-      reply_to: m.email,
+      // A call request may come without an email; then there is no one to reply to by email.
+      ...(m.email ? { reply_to: m.email } : {}),
       subject: oneLine(contactSubject(m, intent)),
       text: contactEmailText(m, intent),
     }),

@@ -19,10 +19,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
 };
 
-/** The full terms (word for word as SERVICE_FEE_CLAUSE in /terms) and the longer answers live in the FAQ. */
+/**
+ * The full terms (word for word as SERVICE_FEE_CLAUSE in /terms) and the
+ * longer answers live in the FAQ, with /pricing's own three questions (owner,
+ * 2026-12-10: hardware, cash, cancelled or refunded orders) before the last one.
+ */
 const pricingFaq = [
   { question: copy.pricing.termsQuestion, answer: copy.pricing.body },
   ...copy.faq.items.filter((item) => /monthly fee|see the 5%|gets the money|What do I own/.test(item.question)),
+  ...copy.pricing.faq,
   { question: copy.pricing.moreQuestion, answer: copy.pricing.more },
 ];
 
@@ -46,7 +51,7 @@ export default function PricingPage() {
           }
         />
       </Section>
-      {/* Under the $0 card: WunTab next to a delivery app, every cell sourced in COPY.md. */}
+      {/* Under the fee cards: WunTab next to a delivery app, every cell sourced in COPY.md. */}
       <Section id="compare">
         <SectionHead heading={copy.pricing.compare.heading} />
         <div className="mt-8 lg:mt-12">
