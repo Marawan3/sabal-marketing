@@ -71,7 +71,7 @@ export const EXIT_EXPORT =
 
 /** The service fee. Stated in both documents. Always "service fee", never "surcharge". */
 export const SERVICE_FEE_CLAUSE =
-  "Wuntab is free to the restaurant. There is no monthly charge, no setup fee, and no per-order commission charged to the restaurant. When a customer places an online order, the customer pays a service fee of 5% of the order. The fee is shown to the customer at checkout before payment is taken. It is collected by our payment processor and routed to Wuntab at settlement.";
+  "The restaurant pays a monthly subscription fee for its plan: $99 a month for Standard or $199 a month for Plus. There is no setup fee and no per-order commission charged to the restaurant. The subscription is month to month, and the restaurant may cancel at any time. When a customer places an online order, the customer pays a service fee of 5% of the order. The fee is shown to the customer at checkout before payment is taken. It is collected by our payment processor and routed to Wuntab at settlement.";
 
 /**
  * Planned or unplanned, but not built today (Marawan, 2026-09-20). The

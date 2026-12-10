@@ -74,13 +74,14 @@ test("homepage carries the headline; the lifecycle walkthrough lives on /how-it-
 });
 
 test("pricing copy matches the service fee clause in /terms", async ({ request }) => {
-  // SPEC section 2, rule 1: the customer pays 5% and the copy matches /terms. The clause itself
-  // changes only in the separate LEGAL DRAFT commit, which needs the owner's written OK.
+  // SPEC section 2, rule 1: the restaurant pays its plan ($99 or $199 a month), the customer pays 5%,
+  // and the copy matches /terms (owner, 2026-12-10).
   const clause = SERVICE_FEE_CLAUSE.toLowerCase();
-  expect(clause).toContain("free to the restaurant");
-  expect(clause).toContain("no monthly charge, no setup fee, and no per-order commission charged to the restaurant");
+  expect(clause).toContain("$99 a month for standard or $199 a month for plus");
+  expect(clause).toContain("no setup fee and no per-order commission charged to the restaurant");
   expect(clause).toContain("the customer pays a service fee of 5% of the order");
   expect(clause).toContain("shown to the customer at checkout before payment is taken");
+  expect(clause).not.toContain("free to the restaurant");
   // The plan cards and the line under them (homepage and /pricing) are the short form.
   const pricing = await (await request.get("/pricing")).text();
   const home = await (await request.get("/")).text();
