@@ -5,6 +5,17 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async rewrites() {
+    // Staff passkeys use wuntab.com as their relying party, so iOS reads the
+    // owner app's AASA file from here. Proxy it (Apple refuses a redirect) to
+    // the one copy the ROS app serves (sabal-ros app/.well-known route).
+    return [
+      {
+        source: "/.well-known/apple-app-site-association",
+        destination: "https://app.wuntab.com/.well-known/apple-app-site-association",
+      },
+    ];
+  },
   async redirects() {
     // /how-it-works, /pricing, /online-ordering and /restaurant-seo used to
     // redirect to the one-page site; they are real pages now (phase 1).
